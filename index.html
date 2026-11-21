@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EM Volcán · Reparaciones y Obras</title>
+<meta name="description" content="EM Volcán — reparaciones del hogar y obras en El Salvador. Escríbenos por WhatsApp.">
+<meta property="og:title" content="EM Volcán · Reparaciones y Obras">
+<meta property="og:description" content="Mira nuestros trabajos antes y después. Cotiza por WhatsApp.">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#0F47AF">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+:root{--blue:#0F47AF;--blue-d:#0A3280;--orange:#FF8A1F;--ink:#16202E;--muted:#5B6678;--bg:#F4F6FA;--card:#fff;--line:#E1E6EF;--green:#1FAF5A;--wa:#25D366;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.top{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:1;min-width:0}
+.brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.brand b{font-size:18px;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.lang{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;padding:5px 10px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--blue)}
+.iconbtn{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:13px;text-decoration:none}
+.hero{background:linear-gradient(160deg,var(--blue) 0%,var(--blue-d) 100%);color:#fff;padding:36px 0 44px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:var(--orange);opacity:.18}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 10px;line-height:1.1}
+.hero p{margin:0 0 22px;opacity:.9;max-width:560px;font-size:17px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px;transition:transform .05s}
+.btn:active{transform:scale(.98)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.org{background:var(--orange);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:#fff;color:#C62828;border:1px solid #F3C2C2}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.btn svg{width:20px;height:20px}
+section{padding:28px 0}
+h2{font-size:22px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pcard{text-decoration:none;color:inherit;display:block}
+.pcard .ph{aspect-ratio:4/3;background:#DDE3EE center/cover no-repeat}
+.pcard .tx{padding:12px}
+.pcard b{display:block}
+.pcard small{color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:36px 16px;background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba figure{margin:0;position:relative}
+.ba img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#DDE3EE}
+.tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px}
+.tag.after{background:var(--orange)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.thumbs img{width:84px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;flex:none;border:2px solid transparent}
+.cta{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center;margin-top:18px}
+.cta h3{margin:0 0 6px}
+.cta p{margin:0 0 14px;color:var(--muted)}
+footer{color:var(--muted);text-align:center;font-size:13px;padding:30px 0 90px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+/* admin */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.stat b{display:block;font-size:22px;margin-top:2px}
+.stat.hl b{color:var(--green)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.toolbar input,.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.toolbar input{flex:1;min-width:160px}
+.job{display:flex;gap:12px;padding:12px;align-items:center;cursor:pointer;border-bottom:1px solid var(--line);background:#fff}
+.job:last-child{border-bottom:0}
+.job .ph{width:64px;height:64px;border-radius:10px;background:#DDE3EE center/cover;flex:none}
+.job .mid{flex:1;min-width:0}
+.job .mid b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job .mid small{color:var(--muted)}
+.job .rt{text-align:right;font-weight:700}
+.job .rt small{display:block;font-weight:500;font-size:12px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px}
+.st-pendiente{background:#FFF1E0;color:#B35A00}
+.st-en_progreso{background:#E3ECFF;color:var(--blue)}
+.st-terminado{background:#DFF6E8;color:#14803F}
+.st-cobrado{background:#EDE4FF;color:#5B2DB3}
+form.jf{display:grid;gap:14px}
+.fs{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.fs h3{margin:0 0 12px;font-size:16px;display:flex;align-items:center;justify-content:space-between}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+label input,label select,label textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:400}
+textarea{min-height:80px;resize:vertical}
+.mat{display:grid;grid-template-columns:1fr 70px 90px 36px;gap:6px;margin-bottom:6px}
+.mat input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;width:100%}
+.mat button{border:0;background:#FDECEC;color:#C62828;border-radius:8px;cursor:pointer;font-size:18px}
+.mathead{display:grid;grid-template-columns:1fr 70px 90px 36px;gap:6px;font-size:12px;color:var(--muted);margin-bottom:4px}
+.sum{display:flex;justify-content:space-between;padding:8px 0 0;font-weight:700;border-top:1px dashed var(--line);margin-top:6px}
+.photos{display:flex;gap:8px;flex-wrap:wrap}
+.photos .p{position:relative;width:96px;height:76px}
+.photos .p img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.photos .p button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#C62828;color:#fff;cursor:pointer;font-size:13px;line-height:22px;padding:0}
+.addph{width:96px;height:76px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;font-size:12px;text-align:center;background:#FAFBFD}
+.addph input{display:none}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);font-size:15px}
+.switch input{width:22px;height:22px}
+.profit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.profit div{background:var(--bg);border-radius:10px;padding:10px}
+.profit small{color:var(--muted);font-size:12px}
+.profit b{display:block;font-size:18px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:16px 0}
+.login{max-width:360px;margin:40px auto;text-align:center}
+.login img{width:96px;border-radius:22px;margin-bottom:12px}
+.login input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:20px;letter-spacing:4px;text-transform:uppercase;margin:12px 0}
+.err{color:#C62828;font-size:14px;min-height:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:50;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.modal .sheet{background:#fff;border-radius:18px 18px 0 0;padding:18px;width:100%;max-width:520px}
+.modal .sheet h3{margin:0 0 10px}
+.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:120px}
+.sharebtns{display:grid;gap:8px;margin-top:10px}
+.spin{text-align:center;padding:40px;color:var(--muted)}
+.back{display:inline-block;margin:16px 0 8px;text-decoration:none;font-weight:600}
+@media (max-width:520px){.mat,.mathead{grid-template-columns:1fr 54px 76px 32px}.brand small{max-width:150px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/"><img src="logo.svg" alt=""><span><b>EM Volcán</b><small data-t="tagline"></small></span></a>
+  <div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+  <a class="iconbtn" id="adminLink" href="#/admin" data-t="admin"></a>
+</div></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const CFG = {
+  url: "https://tlvnolvfrujhlrffdmeb.supabase.co",
+  key: "sb_publishable_XhqF67Pd3r45F90d53xPZw_8qUXNLRn",
+  wa: "50360637322",
+  phoneLabel: "+503 6063 7322",
+  name: "EM Volcán"
+};
+
+const I18N = {
+  es: {
+    tagline:"Reparaciones y Obras · El Salvador", admin:"Mi panel",
+    heroTitle:"Arreglamos tu casa, bien hecho y a tiempo.",
+    heroSub:"Albañilería, pintura, fontanería, electricidad, techos y remodelaciones en todo El Salvador.",
+    s1:"Albañilería", s2:"Pintura", s3:"Fontanería", s4:"Electricidad", s5:"Techos", s6:"Remodelación",
+    waCta:"Cotiza por WhatsApp", ourWork:"Nuestros trabajos", noShared:"Pronto verás aquí nuestros trabajos terminados.",
+    before:"Antes", after:"Después", likeThis:"¿Quieres un trabajo así?", likeThisSub:"Escríbenos y te damos una cotización sin compromiso.",
+    waMsgGeneral:"¡Hola EM Volcán! Quiero una cotización para un trabajo en mi casa.",
+    waMsgJob:"¡Hola EM Volcán! Vi el trabajo \"{t}\" y quiero una cotización para algo similar.",
+    back:"← Volver", notFound:"Este trabajo no está disponible.", loading:"Cargando…",
+    login:"Entrar al panel", codePh:"CÓDIGO", enter:"Entrar", badCode:"Código incorrecto", logout:"Salir",
+    jobs:"Trabajos", newJob:"+ Nuevo trabajo", search:"Buscar trabajo o cliente…", all:"Todos",
+    pendiente:"Pendiente", en_progreso:"En progreso", terminado:"Terminado", cobrado:"Cobrado",
+    stJobs:"Trabajos", stCharged:"Cobrado total", stMat:"Materiales", stProfit:"Ganancia", stHours:"Horas",
+    noJobs:"Aún no hay trabajos. Toca \"+ Nuevo trabajo\" para empezar.",
+    details:"Detalles", title:"Trabajo", titlePh:"Ej. Reparar techo de lámina", client:"Cliente", phone:"Teléfono cliente",
+    location:"Lugar", locationPh:"Ej. Santa Tecla, La Libertad", status:"Estado", notes:"Notas",
+    money:"Precio y tiempo", price:"Precio cobrado ($)", start:"Inicio", end:"Fin", hours:"Horas trabajadas",
+    materials:"Materiales", matName:"Material", qty:"Cant.", cost:"Costo $", addMat:"+ Agregar material", matTotal:"Total materiales",
+    profit:"Ganancia", perHour:"$/hora", days:"Días",
+    photos:"Fotos", beforePh:"Fotos de antes", afterPh:"Fotos de después", addPhoto:"+ Foto",
+    publish:"Publicar", shareToggle:"Mostrar este trabajo en la página pública", caption:"Texto para clientes",
+    captionPh:"Ej. Cambiamos 20 láminas y sellamos goteras. ¡Listo antes de las lluvias!",
+    save:"Guardar", saved:"Guardado ✓", del:"Eliminar", confirmDel:"¿Eliminar este trabajo?", share:"Compartir",
+    shareTitle:"Compartir trabajo", shareNeedPublic:"Para compartir, activa \"Mostrar en la página pública\" y guarda.",
+    shareText:"✅ Trabajo terminado: {t}\n{c}\n\n¿Necesitas algo así? Escríbenos por WhatsApp 👉 {wa}\nMira el antes y después: {u}",
+    shareWa:"Enviar por WhatsApp", shareNative:"Compartir (Facebook, Instagram…)", copy:"Copiar texto y enlace", copied:"Copiado ✓", close:"Cerrar",
+    needTitle:"Escribe el nombre del trabajo", saveErr:"No se pudo guardar. Revisa tu conexión.",
+    footer:"Hecho en El Salvador 🇸🇻"
+  },
+  en: {
+    tagline:"Repairs & Construction · El Salvador", admin:"My panel",
+    heroTitle:"We fix your home — done right, on time.",
+    heroSub:"Masonry, painting, plumbing, electrical, roofing and remodeling across El Salvador.",
+    s1:"Masonry", s2:"Painting", s3:"Plumbing", s4:"Electrical", s5:"Roofing", s6:"Remodeling",
+    waCta:"Get a quote on WhatsApp", ourWork:"Our work", noShared:"Finished jobs will appear here soon.",
+    before:"Before", after:"After", likeThis:"Want a job like this?", likeThisSub:"Message us for a free, no-obligation quote.",
+    waMsgGeneral:"Hi EM Volcán! I'd like a quote for some work at my home.",
+    waMsgJob:"Hi EM Volcán! I saw the job \"{t}\" and would like a quote for something similar.",
+    back:"← Back", notFound:"This job isn't available.", loading:"Loading…",
+    login:"Sign in to panel", codePh:"CODE", enter:"Enter", badCode:"Wrong code", logout:"Sign out",
+    jobs:"Jobs", newJob:"+ New job", search:"Search job or client…", all:"All",
+    pendiente:"Pending", en_progreso:"In progress", terminado:"Done", cobrado:"Paid",
+    stJobs:"Jobs", stCharged:"Total charged", stMat:"Materials", stProfit:"Profit", stHours:"Hours",
+    noJobs:"No jobs yet. Tap \"+ New job\" to start.",
+    details:"Details", title:"Job", titlePh:"e.g. Fix sheet-metal roof", client:"Client", phone:"Client phone",
+    location:"Location", locationPh:"e.g. Santa Tecla, La Libertad", status:"Status", notes:"Notes",
+    money:"Price & time", price:"Price charged ($)", start:"Start", end:"End", hours:"Hours worked",
+    materials:"Materials", matName:"Material", qty:"Qty", cost:"Cost $", addMat:"+ Add material", matTotal:"Materials total",
+    profit:"Profit", perHour:"$/hour", days:"Days",
+    photos:"Photos", beforePh:"Before photos", afterPh:"After photos", addPhoto:"+ Photo",
+    publish:"Publish", shareToggle:"Show this job on the public page", caption:"Text for customers",
+    captionPh:"e.g. Replaced 20 roof sheets and sealed leaks. Ready before the rains!",
+    save:"Save", saved:"Saved ✓", del:"Delete", confirmDel:"Delete this job?", share:"Share",
+    shareTitle:"Share job", shareNeedPublic:"To share, turn on \"Show on the public page\" and save.",
+    shareText:"✅ Job done: {t}\n{c}\n\nNeed something like this? Message us on WhatsApp 👉 {wa}\nSee the before & after: {u}",
+    shareWa:"Send on WhatsApp", shareNative:"Share (Facebook, Instagram…)", copy:"Copy text & link", copied:"Copied ✓", close:"Close",
+    needTitle:"Enter the job name", saveErr:"Couldn't save. Check your connection.",
+    footer:"Made in El Salvador 🇸🇻"
+  }
+};
+
+const store = {
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+let lang = store.get("em_lang") || ((navigator.language||"es").startsWith("en") ? "en" : "es");
+let code = store.get("em_code") || "";
+let jobs = [];
+let filter = {q:"", st:""};
+const t = k => (I18N[lang][k] ?? k);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + (Number(n)||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const waLink = msg => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`;
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+
+async function rpc(fn, args){
+  const r = await fetch(`${CFG.url}/rest/v1/rpc/${fn}`, {
+    method:"POST",
+    headers:{"apikey":CFG.key,"Authorization":`Bearer ${CFG.key}`,"Content-Type":"application/json"},
+    body: JSON.stringify(args||{})
+  });
+  if(!r.ok) throw new Error(await r.text());
+  const txt = await r.text();
+  return txt ? JSON.parse(txt) : null;
+}
+
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),1800)}
+
+function applyChrome(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l===lang));
+  $("#adminLink").style.display = location.hash.startsWith("#/admin") ? "none" : "";
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+  // keep unsaved form data when switching language
+  if (editing) editing = readForm();
+  lang = b.dataset.l; store.set("em_lang", lang); route();
+});
+
+/* ---------- PUBLIC ---------- */
+async function viewHome(){
+  $("#app").innerHTML = `
+  <div class="hero"><div class="wrap">
+    <h1>${t("heroTitle")}</h1><p>${t("heroSub")}</p>
+    <div class="chips">${["s1","s2","s3","s4","s5","s6"].map(k=>`<span class="chip">${t(k)}</span>`).join("")}</div>
+    <a class="btn wa" href="${waLink(t("waMsgGeneral"))}" target="_blank" rel="noopener">${WA_ICON}${t("waCta")}</a>
+  </div></div>
+  <section><div class="wrap"><h2>${t("ourWork")}</h2><div id="pub" class="spin">${t("loading")}</div></div></section>
+  <footer>${CFG.name} · ${CFG.phoneLabel}<br>${t("footer")}</footer>
+  <a class="btn wa fab" href="${waLink(t("waMsgGeneral"))}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a>`;
+  try{
+    const list = await rpc("em_public_jobs");
+    const el = $("#pub"); el.className = "";
+    el.innerHTML = list.length ? `<div class="grid">${list.map(j=>`
+      <a class="card pcard" href="#/trabajo/${j.id}">
+        <div class="ph" style="background-image:url('${j.cover||"logo.svg"}')"></div>
+        <div class="tx"><b>${esc(j.title)}</b><small>${esc(j.location||"")}</small></div>
+      </a>`).join("")}</div>` : `<div class="empty">${t("noShared")}</div>`;
+  }catch(e){ $("#pub").innerHTML = `<div class="empty">${t("noShared")}</div>`; }
+}
+
+async function viewPublicJob(id){
+  $("#app").innerHTML = `<div class="wrap"><div class="spin">${t("loading")}</div></div>`;
+  let j=null; try{ j = await rpc("em_public_job",{p_id:id}); }catch(e){}
+  if(!j){ $("#app").innerHTML = `<div class="wrap"><a class="back" href="#/">${t("back")}</a><div class="empty">${t("notFound")}</div></div>`; return; }
+  const b = j.before_photos||[], a = j.after_photos||[];
+  $("#app").innerHTML = `<div class="wrap">
+    <a class="back" href="#/">${t("back")}</a>
+    <h2 style="margin-bottom:4px">${esc(j.title)}</h2>
+    <div style="color:var(--muted);margin-bottom:14px">${esc(j.location||"")}</div>
+    <div class="ba">
+      <figure><img id="bImg" src="${b[0]||"logo.svg"}" alt=""><span class="tag">${t("before")}</span></figure>
+      <figure><img id="aImg" src="${a[0]||"logo.svg"}" alt=""><span class="tag after">${t("after")}</span></figure>
+    </div>
+    ${b.length>1?`<div class="thumbs">${b.map(s=>`<img src="${s}" onclick="bImg.src=this.src">`).join("")}</div>`:""}
+    ${a.length>1?`<div class="thumbs">${a.map(s=>`<img src="${s}" onclick="aImg.src=this.src">`).join("")}</div>`:""}
+    ${j.caption?`<p style="font-size:17px;line-height:1.5">${esc(j.caption)}</p>`:""}
+    <div class="cta"><h3>${t("likeThis")}</h3><p>${t("likeThisSub")}</p>
+      <a class="btn wa" href="${waLink(t("waMsgJob").replace("{t}",j.title))}" target="_blank" rel="noopener">${WA_ICON}${t("waCta")}</a>
+      <div style="margin-top:8px;color:var(--muted)">${CFG.phoneLabel}</div></div>
+  </div><footer>${CFG.name} · ${t("footer")}</footer>`;
+}
+
+/* ---------- ADMIN ---------- */
+let editing = null;
+
+function viewLogin(msg=""){
+  $("#app").innerHTML = `<div class="wrap"><div class="login">
+    <img src="logo.svg" alt=""><h2>${t("login")}</h2>
+    <input id="code" placeholder="${t("codePh")}" autocomplete="off" autocapitalize="characters">
+    <div class="err">${msg}</div>
+    <button class="btn pri" style="width:100%" id="go">${t("enter")}</button></div></div>`;
+  const go = async () => {
+    const c = $("#code").value.trim().toUpperCase(); if(!c) return;
+    try{ if(await rpc("em_check",{p_code:c})){ code=c; store.set("em_code",c); route(); } else viewLogin(t("badCode")); }
+    catch(e){ viewLogin(t("saveErr")); }
+  };
+  $("#go").onclick = go; $("#code").onkeydown = e => e.key==="Enter" && go();
+  $("#code").focus();
+}
+
+const matTotal = j => (j.materials||[]).reduce((s,m)=>s+(Number(m.cost)||0),0);
+
+async function loadJobs(){ jobs = await rpc("em_list_jobs",{p_code:code}) || []; }
+
+async function viewAdmin(){
+  if(!code) return viewLogin();
+  $("#app").innerHTML = `<div class="wrap"><div class="spin">${t("loading")}</div></div>`;
+  try{ await loadJobs(); }catch(e){ store.del("em_code"); code=""; return viewLogin(t("badCode")); }
+  renderAdmin();
+}
+
+function renderAdmin(){
+  const charged = jobs.reduce((s,j)=>s+(Number(j.price)||0),0);
+  const mats = jobs.reduce((s,j)=>s+matTotal(j),0);
+  const hrs = jobs.reduce((s,j)=>s+(Number(j.hours)||0),0);
+  $("#app").innerHTML = `<div class="wrap" style="padding-top:18px">
+    <div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">${t("jobs")}</h2>
+      <div style="display:flex;gap:8px"><button class="btn ghost sm" id="out">${t("logout")}</button><button class="btn org sm" id="new">${t("newJob")}</button></div></div>
+    <div class="stats">
+      <div class="stat"><small>${t("stJobs")}</small><b>${jobs.length}</b></div>
+      <div class="stat"><small>${t("stCharged")}</small><b>${money(charged)}</b></div>
+      <div class="stat"><small>${t("stMat")}</small><b>${money(mats)}</b></div>
+      <div class="stat hl"><small>${t("stProfit")}</small><b>${money(charged-mats)}</b></div>
+      <div class="stat"><small>${t("stHours")}</small><b>${hrs}</b></div>
+    </div>
+    <div class="toolbar"><input id="q" placeholder="${t("search")}" value="${esc(filter.q)}">
+      <select id="st"><option value="">${t("all")}</option>${["pendiente","en_progreso","terminado","cobrado"].map(s=>`<option value="${s}" ${filter.st===s?"selected":""}>${t(s)}</option>`).join("")}</select></div>
+    <div class="card" id="list"></div>
+  </div><footer>${CFG.name} · ${t("footer")}</footer>`;
+  $("#out").onclick = ()=>{ store.del("em_code"); code=""; location.hash="#/"; };
+  $("#new").onclick = ()=>{ editing = blankJob(); location.hash="#/admin/job"; };
+  $("#q").oninput = e => { filter.q=e.target.value; drawList(); };
+  $("#st").onchange = e => { filter.st=e.target.value; drawList(); };
+  drawList();
+}
+
+function drawList(){
+  const q = filter.q.toLowerCase();
+  const list = jobs.filter(j => (!filter.st || j.status===filter.st) && (!q || (j.title+" "+(j.client||"")+" "+(j.location||"")).toLowerCase().includes(q)));
+  $("#list").innerHTML = list.length ? list.map(j=>{
+    const cover = (j.after_photos||[])[0] || (j.before_photos||[])[0] || "logo.svg";
+    return `<div class="job" data-id="${j.id}"><div class="ph" style="background-image:url('${cover}')"></div>
+      <div class="mid"><b>${esc(j.title)}</b><small>${esc(j.client||"")}${j.location?" · "+esc(j.location):""}</small><br>
+      <span class="pill st-${j.status}">${t(j.status)}</span> ${j.shared?'<span class="pill" style="background:#DFF6E8;color:#14803F">🌐</span>':""}</div>
+      <div class="rt">${money(j.price)}<small style="color:var(--green)">+${money((Number(j.price)||0)-matTotal(j))}</small></div></div>`;
+  }).join("") : `<div class="empty" style="border:0">${t("noJobs")}</div>`;
+  document.querySelectorAll(".job").forEach(el => el.onclick = () => {
+    editing = JSON.parse(JSON.stringify(jobs.find(j=>j.id===el.dataset.id)));
+    location.hash = "#/admin/job";
+  });
+}
+
+function blankJob(){ return {id:"",title:"",client:"",phone:"",location:"",status:"pendiente",price:"",start_date:"",end_date:"",hours:"",notes:"",materials:[],before_photos:[],after_photos:[],shared:false,public_caption:""}; }
+
+function viewJobForm(){
+  if(!code) return viewLogin();
+  if(!editing){ location.hash="#/admin"; return; }
+  const j = editing;
+  $("#app").innerHTML = `<div class="wrap">
+  <a class="back" href="#/admin">${t("back")}</a>
+  <form class="jf" onsubmit="return false">
+    <div class="fs"><h3>${t("details")}</h3>
+      <label>${t("title")}<input name="title" value="${esc(j.title)}" placeholder="${t("titlePh")}"></label>
+      <div class="row" style="margin-top:10px">
+        <label>${t("client")}<input name="client" value="${esc(j.client)}"></label>
+        <label>${t("phone")}<input name="phone" type="tel" value="${esc(j.phone)}"></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label>${t("location")}<input name="location" value="${esc(j.location)}" placeholder="${t("locationPh")}"></label>
+        <label>${t("status")}<select name="status">${["pendiente","en_progreso","terminado","cobrado"].map(s=>`<option value="${s}" ${j.status===s?"selected":""}>${t(s)}</option>`).join("")}</select></label>
+      </div>
+      <label style="margin-top:10px">${t("notes")}<textarea name="notes">${esc(j.notes)}</textarea></label>
+    </div>
+    <div class="fs"><h3>${t("money")}</h3>
+      <div class="row">
+        <label>${t("price")}<input name="price" type="number" inputmode="decimal" step="0.01" value="${esc(j.price)}"></label>
+        <label>${t("hours")}<input name="hours" type="number" inputmode="decimal" step="0.5" value="${esc(j.hours)}"></label>
+        <label>${t("start")}<input name="start_date" type="date" value="${esc(j.start_date)}"></label>
+        <label>${t("end")}<input name="end_date" type="date" value="${esc(j.end_date)}"></label>
+      </div>
+    </div>
+    <div class="fs"><h3>${t("materials")}</h3>
+      <div class="mathead"><span>${t("matName")}</span><span>${t("qty")}</span><span>${t("cost")}</span><span></span></div>
+      <div id="mats"></div>
+      <button type="button" class="btn ghost sm" id="addMat">${t("addMat")}</button>
+      <div class="sum"><span>${t("matTotal")}</span><span id="matSum"></span></div>
+    </div>
+    <div class="fs"><h3>${t("profit")}</h3><div class="profit" id="profit"></div></div>
+    <div class="fs"><h3>${t("photos")}</h3>
+      <label>${t("beforePh")}</label><div class="photos" id="ph_before" style="margin:6px 0 14px"></div>
+      <label>${t("afterPh")}</label><div class="photos" id="ph_after" style="margin-top:6px"></div>
+    </div>
+    <div class="fs"><h3>${t("publish")}</h3>
+      <label class="switch"><input type="checkbox" name="shared" ${j.shared?"checked":""}> ${t("shareToggle")}</label>
+      <label style="margin-top:10px">${t("caption")}<textarea name="public_caption" placeholder="${t("captionPh")}">${esc(j.public_caption)}</textarea></label>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn pri" id="save" style="flex:1">${t("save")}</button>
+      <button type="button" class="btn wa" id="share">${WA_ICON}${t("share")}</button>
+      ${j.id?`<button type="button" class="btn danger" id="del">${t("del")}</button>`:""}
+    </div>
+  </form></div>`;
+  drawMats(); drawPhotos("before"); drawPhotos("after"); calc();
+  $("#addMat").onclick = () => { editing = readForm(); editing.materials.push({name:"",qty:"",cost:""}); drawMats(); };
+  document.querySelector("form.jf").oninput = calc;
+  $("#save").onclick = save;
+  $("#share").onclick = openShare;
+  if($("#del")) $("#del").onclick = async () => {
+    if(!confirm(t("confirmDel"))) return;
+    try{ await rpc("em_delete_job",{p_code:code,p_id:editing.id}); editing=null; location.hash="#/admin"; }catch(e){ toast(t("saveErr")); }
+  };
+}
+
+function drawMats(){
+  $("#mats").innerHTML = editing.materials.map((m,i)=>`<div class="mat" data-i="${i}">
+    <input data-k="name" value="${esc(m.name)}" placeholder="${lang==="es"?"Ej. Cemento":"e.g. Cement"}">
+    <input data-k="qty" value="${esc(m.qty)}" inputmode="decimal">
+    <input data-k="cost" type="number" step="0.01" inputmode="decimal" value="${esc(m.cost)}">
+    <button type="button" data-rm="${i}">×</button></div>`).join("");
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { editing = readForm(); editing.materials.splice(+b.dataset.rm,1); drawMats(); calc(); });
+}
+
+function drawPhotos(kind){
+  const key = kind+"_photos", el = $("#ph_"+kind);
+  el.innerHTML = editing[key].map((s,i)=>`<div class="p"><img src="${s}"><button type="button" data-k="${key}" data-i="${i}">×</button></div>`).join("")
+    + `<label class="addph">${t("addPhoto")}<input type="file" accept="image/*" multiple data-kind="${kind}"></label>`;
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { editing = readForm(); editing[b.dataset.k].splice(+b.dataset.i,1); drawPhotos(kind); });
+  el.querySelector("input[type=file]").onchange = async e => {
+    editing = readForm();
+    for (const f of e.target.files) editing[key].push(await shrink(f));
+    drawPhotos(kind);
+  };
+}
+
+function shrink(file, max=1100, q=.72){
+  return new Promise((res,rej)=>{
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max/Math.max(img.width,img.height));
+      const c = document.createElement("canvas"); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg",q));
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+
+function readForm(){
+  const f = document.querySelector("form.jf"); if(!f) return editing;
+  const j = {...editing};
+  ["title","client","phone","location","status","price","hours","start_date","end_date","notes","public_caption"].forEach(k=> j[k]=f.elements[k].value);
+  j.shared = f.elements.shared.checked;
+  j.materials = [...document.querySelectorAll(".mat")].map(r=>({name:r.querySelector('[data-k=name]').value,qty:r.querySelector('[data-k=qty]').value,cost:r.querySelector('[data-k=cost]').value}));
+  return j;
+}
+
+function calc(){
+  const j = readForm();
+  const m = matTotal(j), p = Number(j.price)||0, h = Number(j.hours)||0;
+  let days = "—";
+  if(j.start_date && j.end_date){ days = Math.max(1, Math.round((new Date(j.end_date)-new Date(j.start_date))/864e5)+1); }
+  $("#matSum").textContent = money(m);
+  $("#profit").innerHTML = `<div><small>${t("profit")}</small><b style="color:${p-m>=0?"var(--green)":"#C62828"}">${money(p-m)}</b></div>
+    <div><small>${t("perHour")}</small><b>${h?money((p-m)/h):"—"}</b></div><div><small>${t("days")}</small><b>${days}</b></div>`;
+}
+
+async function save(){
+  editing = readForm();
+  if(!editing.title.trim()){ toast(t("needTitle")); return false; }
+  const btn = $("#save"); btn.disabled = true;
+  try{
+    const id = await rpc("em_save_job",{p_code:code,p_job:editing});
+    editing.id = id; toast(t("saved"));
+    await loadJobs(); viewJobForm(); return true;
+  }catch(e){ toast(t("saveErr")); btn.disabled=false; return false; }
+}
+
+function publicUrl(id){ return location.origin + location.pathname + "#/trabajo/" + id; }
+
+async function openShare(){
+  const f = readForm();
+  if(!f.id || !f.shared || !jobs.find(x=>x.id===f.id)?.shared){
+    if(f.shared && f.title.trim()){ if(!(await save())) return; }
+    else { toast(t("shareNeedPublic")); return; }
+  }
+  const j = editing, url = publicUrl(j.id);
+  const text = t("shareText").replace("{t}",j.title).replace("{c}",j.public_caption||"").replace("{wa}",`https://wa.me/${CFG.wa}`).replace("{u}",url);
+  const m = document.createElement("div"); m.className="modal";
+  m.innerHTML = `<div class="sheet"><h3>${t("shareTitle")}</h3><textarea id="stx">${esc(text)}</textarea>
+    <div class="sharebtns">
+      <a class="btn wa" id="sWa" target="_blank" rel="noopener">${WA_ICON}${t("shareWa")}</a>
+      ${navigator.share?`<button class="btn org" id="sNat">${t("shareNative")}</button>`:""}
+      <button class="btn ghost" id="sCp">${t("copy")}</button>
+      <button class="btn ghost" id="sX">${t("close")}</button></div></div>`;
+  document.body.appendChild(m);
+  const cur = () => $("#stx").value;
+  const upd = () => $("#sWa").href = "https://wa.me/?text="+encodeURIComponent(cur());
+  upd(); $("#stx").oninput = upd;
+  if($("#sNat")) $("#sNat").onclick = () => navigator.share({title:j.title,text:cur()}).catch(()=>{});
+  $("#sCp").onclick = async () => { try{ await navigator.clipboard.writeText(cur()); toast(t("copied")); }catch(e){ $("#stx").select(); document.execCommand("copy"); toast(t("copied")); } };
+  $("#sX").onclick = () => m.remove();
+  m.onclick = e => { if(e.target===m) m.remove(); };
+}
+
+/* ---------- ROUTER ---------- */
+function route(){
+  applyChrome(); window.scrollTo(0,0);
+  const h = location.hash || "#/";
+  let mm;
+  if((mm = h.match(/^#\/trabajo\/([0-9a-f-]{36})/))) return viewPublicJob(mm[1]);
+  if(h === "#/admin/job") return viewJobForm();
+  if(h.startsWith("#/admin")) { editing = null; return viewAdmin(); }
+  return viewHome();
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
