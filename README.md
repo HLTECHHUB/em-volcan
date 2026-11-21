@@ -1,4 +1,4 @@
-# EM Volcán · Reparaciones y Obras
+# Maistro EM · Reparaciones y Obras
 
 Mockup de app (ES/EN) para organizar trabajos de Emerson Mendoza en El Salvador:
 precio, materiales, tiempo, fotos de antes/después y compartir trabajos con botón de WhatsApp (+503 6063 7322).
