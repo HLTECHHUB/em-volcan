@@ -313,7 +313,7 @@ function viewLogin(msg=""){
     try{ if(await rpc("em_check",{p_code:c})){ code=c; store.set("em_code",c); route(); } else viewLogin(t("badCode")); }
     catch(e){ viewLogin(t("saveErr")); }
   };
-  $("#go").onclick = go; $("#code").onkeydown = e => e.key==="Enter" && go();
+  $("#go").onclick = go; $("#code").onkeydown = e => { if (e.key === "Enter") go(); };
   $("#code").focus();
 }
 
