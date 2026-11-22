@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maistro EM · Reparaciones y Obras</title>
-<meta name="description" content="Maistro EM — reparaciones del hogar y obras en El Salvador. Escríbenos por WhatsApp.">
-<meta property="og:title" content="Maistro EM · Reparaciones y Obras">
+<title>Emerson Mendoza · Remodelación de Casas</title>
+<meta name="description" content="Emerson Mendoza — remodelación de casas en El Salvador. Escríbenos por WhatsApp.">
+<meta property="og:title" content="Emerson Mendoza · Remodelación de Casas">
 <meta property="og:description" content="Mira nuestros trabajos antes y después. Cotiza por WhatsApp.">
-<meta property="og:image" content="logo.png">
-<meta name="theme-color" content="#0F47AF">
+<meta property="og:image" content="logo-horizontal.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#14284B">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.png">
 <style>
-:root{--blue:#0F47AF;--blue-d:#0A3280;--orange:#FF8A1F;--ink:#16202E;--muted:#5B6678;--bg:#F4F6FA;--card:#fff;--line:#E1E6EF;--green:#1FAF5A;--wa:#25D366;--r:14px}
+:root{--blue:#14284B;--blue-d:#0E1D38;--orange:#B8643A;--ink:#16202E;--muted:#5B6678;--bg:#F4F6FA;--card:#fff;--line:#E1E6EF;--green:#1FAF5A;--wa:#25D366;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -22,7 +23,8 @@ button,input,select,textarea{font:inherit}
 header.top{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20}
 header.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:1;min-width:0}
-.brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.brand img.ic{width:40px;height:40px;border-radius:10px}
+.brand b.nm{font-family:Lora,Georgia,serif;font-style:italic;font-size:19px;font-weight:600}
 .brand b{font-size:18px;letter-spacing:.3px;display:block;line-height:1.1}
 .brand small{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .lang{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
@@ -30,7 +32,8 @@ header.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
 .lang button.on{background:#fff;color:var(--blue)}
 .iconbtn{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:13px;text-decoration:none}
 .hero{background:linear-gradient(160deg,var(--blue) 0%,var(--blue-d) 100%);color:#fff;padding:36px 0 44px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:var(--orange);opacity:.18}
+.hero:after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:var(--orange);opacity:.10}
+.hero h1,h2{font-family:Lora,Georgia,serif}
 .hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 10px;line-height:1.1}
 .hero p{margin:0 0 22px;opacity:.9;max-width:560px;font-size:17px}
 .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -126,12 +129,12 @@ textarea{min-height:80px;resize:vertical}
 .sharebtns{display:grid;gap:8px;margin-top:10px}
 .spin{text-align:center;padding:40px;color:var(--muted)}
 .back{display:inline-block;margin:16px 0 8px;text-decoration:none;font-weight:600}
-@media (max-width:520px){.mat,.mathead{grid-template-columns:1fr 54px 76px 32px}.brand small{max-width:150px}}
+@media (max-width:520px){.brand span{display:none}.mat,.mathead{grid-template-columns:1fr 54px 76px 32px}.brand small{max-width:150px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#/"><img src="logo.svg" alt=""><span><b>Maistro EM</b><small data-t="tagline"></small></span></a>
+  <a class="brand" href="#/"><img class="ic" src="logo.svg" alt=""><span><b class="nm">Emerson Mendoza</b><small data-t="tagline"></small></span></a>
   <div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div>
   <a class="iconbtn" id="adminLink" href="#/admin" data-t="admin"></a>
 </div></header>
@@ -144,19 +147,19 @@ const CFG = {
   key: "sb_publishable_XhqF67Pd3r45F90d53xPZw_8qUXNLRn",
   wa: "50360637322",
   phoneLabel: "+503 6063 7322",
-  name: "Maistro EM"
+  name: "Emerson Mendoza"
 };
 
 const I18N = {
   es: {
-    tagline:"Reparaciones y Obras · El Salvador", admin:"Mi panel",
-    heroTitle:"Arreglamos tu casa, bien hecho y a tiempo.",
-    heroSub:"Albañilería, pintura, fontanería, electricidad, techos y remodelaciones en todo El Salvador.",
-    s1:"Albañilería", s2:"Pintura", s3:"Fontanería", s4:"Electricidad", s5:"Techos", s6:"Remodelación",
+    tagline:"Remodelación de Casas · El Salvador", admin:"Mi panel",
+    heroTitle:"Remodelamos tu casa con calidad y a tiempo.",
+    heroSub:"Cocinas, baños, pisos, techos, pintura y acabados. Trabajo de calidad en todo El Salvador.",
+    s1:"Cocinas", s2:"Baños", s3:"Pisos y cerámica", s4:"Techos", s5:"Pintura", s6:"Acabados",
     waCta:"Cotiza por WhatsApp", ourWork:"Nuestros trabajos", noShared:"Pronto verás aquí nuestros trabajos terminados.",
     before:"Antes", after:"Después", likeThis:"¿Quieres un trabajo así?", likeThisSub:"Escríbenos y te damos una cotización sin compromiso.",
-    waMsgGeneral:"¡Hola Maistro EM! Quiero una cotización para un trabajo en mi casa.",
-    waMsgJob:"¡Hola Maistro EM! Vi el trabajo \"{t}\" y quiero una cotización para algo similar.",
+    waMsgGeneral:"¡Hola Emerson! Quiero una cotización para un trabajo en mi casa.",
+    waMsgJob:"¡Hola Emerson! Vi el trabajo \"{t}\" y quiero una cotización para algo similar.",
     back:"← Volver", notFound:"Este trabajo no está disponible.", loading:"Cargando…",
     login:"Entrar al panel", codePh:"CÓDIGO", enter:"Entrar", badCode:"Código incorrecto", logout:"Salir",
     jobs:"Trabajos", newJob:"+ Nuevo trabajo", search:"Buscar trabajo o cliente…", all:"Todos",
@@ -179,14 +182,14 @@ const I18N = {
     footer:"Hecho en El Salvador 🇸🇻"
   },
   en: {
-    tagline:"Repairs & Construction · El Salvador", admin:"My panel",
-    heroTitle:"We fix your home — done right, on time.",
-    heroSub:"Masonry, painting, plumbing, electrical, roofing and remodeling across El Salvador.",
-    s1:"Masonry", s2:"Painting", s3:"Plumbing", s4:"Electrical", s5:"Roofing", s6:"Remodeling",
+    tagline:"Home Remodeling · El Salvador", admin:"My panel",
+    heroTitle:"We remodel your home — quality work, on time.",
+    heroSub:"Kitchens, bathrooms, floors, roofs, painting and finishes. Quality work across El Salvador.",
+    s1:"Kitchens", s2:"Bathrooms", s3:"Floors & tile", s4:"Roofing", s5:"Painting", s6:"Finishes",
     waCta:"Get a quote on WhatsApp", ourWork:"Our work", noShared:"Finished jobs will appear here soon.",
     before:"Before", after:"After", likeThis:"Want a job like this?", likeThisSub:"Message us for a free, no-obligation quote.",
-    waMsgGeneral:"Hi Maistro EM! I'd like a quote for some work at my home.",
-    waMsgJob:"Hi Maistro EM! I saw the job \"{t}\" and would like a quote for something similar.",
+    waMsgGeneral:"Hi Emerson! I'd like a quote for some work at my home.",
+    waMsgJob:"Hi Emerson! I saw the job \"{t}\" and would like a quote for something similar.",
     back:"← Back", notFound:"This job isn't available.", loading:"Loading…",
     login:"Sign in to panel", codePh:"CODE", enter:"Enter", badCode:"Wrong code", logout:"Sign out",
     jobs:"Jobs", newJob:"+ New job", search:"Search job or client…", all:"All",
@@ -255,6 +258,7 @@ document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
 async function viewHome(){
   $("#app").innerHTML = `
   <div class="hero"><div class="wrap">
+    <img src="logo-horizontal-white.svg" alt="Emerson Mendoza" style="width:100%;max-width:440px;display:block;margin:0 0 22px">
     <h1>${t("heroTitle")}</h1><p>${t("heroSub")}</p>
     <div class="chips">${["s1","s2","s3","s4","s5","s6"].map(k=>`<span class="chip">${t(k)}</span>`).join("")}</div>
     <a class="btn wa" href="${waLink(t("waMsgGeneral"))}" target="_blank" rel="noopener">${WA_ICON}${t("waCta")}</a>
