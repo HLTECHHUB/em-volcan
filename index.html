@@ -137,6 +137,16 @@ textarea{min-height:80px;resize:vertical}
 .install div{flex:1;font-size:14px;color:var(--muted)}.install b{display:block;color:var(--ink);font-size:15px}
 .steps{margin:6px 0 12px;padding-left:20px;line-height:1.7}
 header.top{padding-top:env(safe-area-inset-top)}
+.lead .sheet{max-height:92vh;overflow:auto}
+.lead p.sub{margin:-4px 0 12px;color:var(--muted);font-size:14px}
+.lead .q{font-weight:700;font-size:14px;margin:14px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
+.opts button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.lead select,.lead input,.lead textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}
+.lead textarea{min-height:70px}
+.lead .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lead .err{margin-top:8px}
 .spin{text-align:center;padding:40px;color:var(--muted)}
 .back{display:inline-block;margin:16px 0 8px;text-decoration:none;font-weight:600}
 @media (max-width:520px){.brand span{display:none}.mat,.mathead{grid-template-columns:1fr 54px 76px 32px}.brand small{max-width:150px}}
@@ -193,7 +203,13 @@ const I18N = {
     install:"Instalar app", installTitle:"Instala el panel en tu teléfono", installSub:"Ábrelo como app desde tu pantalla de inicio.",
     iosTitle:"Instalar en iPhone", ios1:"Abre esta página en Safari.", ios2:"Toca el botón Compartir (cuadro con flecha ↑).", ios3:"Elige \"Agregar a pantalla de inicio\".", ios4:"Toca \"Agregar\". ¡Listo! Busca el ícono EM.",
     andTitle:"Instalar en Android", and1:"Abre esta página en Chrome.", and2:"Toca el menú ⋮ arriba a la derecha.", and3:"Elige \"Instalar app\" o \"Agregar a pantalla principal\".",
-    installed:"App instalada ✓"
+    installed:"App instalada ✓",
+    lfTitle:"Cuéntanos de tu proyecto", lfSub:"3 preguntas rápidas y te abrimos WhatsApp con tu mensaje listo.",
+    lfWhat:"¿Qué quieres remodelar?", lfWhen:"¿Para cuándo?", lfWhere:"¿Dónde?", lfDetails:"Detalles (opcional)", lfDetailsPh:"Ej. Cambiar cerámica del baño, unos 6 m²", lfName:"Tu nombre (opcional)",
+    o_cocina:"Cocina", o_bano:"Baño", o_pisos:"Pisos / cerámica", o_techo:"Techo", o_pintura:"Pintura", o_paredes:"Paredes / muros", o_ampliacion:"Ampliación", o_otro:"Otro",
+    w_asap:"Lo antes posible", w_mes:"Este mes", w_1a3:"En 1 a 3 meses", w_cotiza:"Solo estoy cotizando",
+    lfDepto:"Departamento", lfMuni:"Municipio / colonia", lfSend:"Enviar por WhatsApp", lfNeed:"Elige qué remodelar, cuándo y el departamento.",
+    mHello:"¡Hola Emerson! Quiero una cotización.", mSaw:"Vi el trabajo", mWhat:"Remodelar", mWhen:"Para cuándo", mWhere:"Dónde", mDetails:"Detalles", mName:"Nombre"
   },
   en: {
     tagline:"Home Remodeling · El Salvador", admin:"My panel",
@@ -227,7 +243,13 @@ const I18N = {
     install:"Install app", installTitle:"Install the panel on your phone", installSub:"Open it like an app from your home screen.",
     iosTitle:"Install on iPhone", ios1:"Open this page in Safari.", ios2:"Tap the Share button (square with ↑ arrow).", ios3:"Choose \"Add to Home Screen\".", ios4:"Tap \"Add\". Done! Look for the EM icon.",
     andTitle:"Install on Android", and1:"Open this page in Chrome.", and2:"Tap the ⋮ menu at the top right.", and3:"Choose \"Install app\" or \"Add to Home screen\".",
-    installed:"App installed ✓"
+    installed:"App installed ✓",
+    lfTitle:"Tell us about your project", lfSub:"3 quick questions, then WhatsApp opens with your message ready.",
+    lfWhat:"What do you want to remodel?", lfWhen:"When?", lfWhere:"Where?", lfDetails:"Details (optional)", lfDetailsPh:"e.g. Replace bathroom tile, about 6 m²", lfName:"Your name (optional)",
+    o_cocina:"Kitchen", o_bano:"Bathroom", o_pisos:"Floors / tile", o_techo:"Roof", o_pintura:"Painting", o_paredes:"Walls", o_ampliacion:"Addition", o_otro:"Other",
+    w_asap:"As soon as possible", w_mes:"This month", w_1a3:"In 1–3 months", w_cotiza:"Just getting quotes",
+    lfDepto:"Department", lfMuni:"Town / neighborhood", lfSend:"Send on WhatsApp", lfNeed:"Choose what to remodel, when, and the department.",
+    mHello:"Hi Emerson! I'd like a quote.", mSaw:"I saw the job", mWhat:"Remodel", mWhen:"When", mWhere:"Where", mDetails:"Details", mName:"Name"
   }
 };
 
@@ -279,11 +301,11 @@ async function viewHome(){
     <img src="logo-horizontal-white.svg" alt="Emerson Mendoza" style="width:100%;max-width:440px;display:block;margin:0 0 22px">
     <h1>${t("heroTitle")}</h1><p>${t("heroSub")}</p>
     <div class="chips">${["s1","s2","s3","s4","s5","s6"].map(k=>`<span class="chip">${t(k)}</span>`).join("")}</div>
-    <a class="btn wa" href="${waLink(t("waMsgGeneral"))}" target="_blank" rel="noopener">${WA_ICON}${t("waCta")}</a>
+    <a class="btn wa wa-cta" href="${waLink(t("waMsgGeneral"))}" target="_blank" rel="noopener">${WA_ICON}${t("waCta")}</a>
   </div></div>
   <section><div class="wrap"><h2>${t("ourWork")}</h2><div id="pub" class="spin">${t("loading")}</div></div></section>
   <footer>${CFG.name} · ${CFG.phoneLabel}<br>${t("footer")}</footer>
-  <a class="btn wa fab" href="${waLink(t("waMsgGeneral"))}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a>`;
+  <a class="btn wa fab wa-cta" href="${waLink(t("waMsgGeneral"))}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a>`;
   try{
     const list = await rpc("em_public_jobs");
     const el = $("#pub"); el.className = "";
@@ -312,7 +334,7 @@ async function viewPublicJob(id){
     ${a.length>1?`<div class="thumbs">${a.map(s=>`<img src="${s}" onclick="aImg.src=this.src">`).join("")}</div>`:""}
     ${j.caption?`<p style="font-size:17px;line-height:1.5">${esc(j.caption)}</p>`:""}
     <div class="cta"><h3>${t("likeThis")}</h3><p>${t("likeThisSub")}</p>
-      <a class="btn wa" href="${waLink(t("waMsgJob").replace("{t}",j.title))}" target="_blank" rel="noopener">${WA_ICON}${t("waCta")}</a>
+      <a class="btn wa wa-cta" data-job="${esc(j.title)}" href="${waLink(t("waMsgJob").replace("{t}",j.title))}" target="_blank" rel="noopener">${WA_ICON}${t("waCta")}</a>
       <div style="margin-top:8px;color:var(--muted)">${CFG.phoneLabel}</div></div>
   </div><footer>${CFG.name} · ${t("footer")}</footer>`;
 }
@@ -541,6 +563,50 @@ async function openShare(){
   $("#sCp").onclick = async () => { try{ await navigator.clipboard.writeText(cur()); toast(t("copied")); }catch(e){ $("#stx").select(); document.execCommand("copy"); toast(t("copied")); } };
   $("#sX").onclick = () => m.remove();
   m.onclick = e => { if(e.target===m) m.remove(); };
+}
+
+/* ---------- LEAD FORM before WhatsApp ---------- */
+const DEPTOS = ["Ahuachapán","Cabañas","Chalatenango","Cuscatlán","La Libertad","La Paz","La Unión","Morazán","San Miguel","San Salvador","San Vicente","Santa Ana","Sonsonate","Usulután","Fuera de El Salvador / Outside El Salvador"];
+const WHAT = ["cocina","bano","pisos","techo","pintura","paredes","ampliacion","otro"];
+const WHEN = ["asap","mes","1a3","cotiza"];
+document.addEventListener("click", e => {
+  const a = e.target.closest(".wa-cta"); if (!a) return;
+  e.preventDefault(); openLead(a.dataset.job || "");
+});
+function openLead(jobTitle){
+  const m = document.createElement("div"); m.className = "modal lead";
+  m.innerHTML = `<div class="sheet"><h3>${t("lfTitle")}</h3><p class="sub">${t("lfSub")}</p>
+    <div class="q">1. ${t("lfWhat")}</div><div class="opts" id="lfWhat">${WHAT.map(k=>`<button type="button" data-v="${k}">${t("o_"+k)}</button>`).join("")}</div>
+    <div class="q">2. ${t("lfWhen")}</div><div class="opts" id="lfWhen">${WHEN.map(k=>`<button type="button" data-v="${k}">${t("w_"+k)}</button>`).join("")}</div>
+    <div class="q">3. ${t("lfWhere")}</div>
+    <div class="two"><select id="lfDepto"><option value="">${t("lfDepto")}…</option>${DEPTOS.map(d=>`<option>${d}</option>`).join("")}</select>
+      <input id="lfMuni" placeholder="${t("lfMuni")}"></div>
+    <div class="q">${t("lfDetails")}</div><textarea id="lfDet" placeholder="${t("lfDetailsPh")}"></textarea>
+    <div class="q">${t("lfName")}</div><input id="lfName" autocomplete="name">
+    <div class="err" id="lfErr"></div>
+    <div class="sharebtns"><button type="button" class="btn wa" id="lfSend">${WA_ICON}${t("lfSend")}</button>
+      <button type="button" class="btn ghost" id="lfX">${t("close")}</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelectorAll("#lfWhat button").forEach(b => b.onclick = () => b.classList.toggle("on"));
+  m.querySelectorAll("#lfWhen button").forEach(b => b.onclick = () => { m.querySelectorAll("#lfWhen button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); });
+  const clr = () => { m.querySelector("#lfErr").textContent = ""; };
+  m.querySelector(".sheet").addEventListener("click", e => { if (!e.target.closest("#lfSend")) clr(); }); m.addEventListener("change", clr);
+  const close = () => m.remove();
+  m.querySelector("#lfX").onclick = close; m.onclick = e => { if (e.target === m) close(); };
+  m.querySelector("#lfSend").onclick = () => {
+    const what = [...m.querySelectorAll("#lfWhat .on")].map(b => t("o_"+b.dataset.v));
+    const when = m.querySelector("#lfWhen .on");
+    const depto = m.querySelector("#lfDepto").value, muni = m.querySelector("#lfMuni").value.trim();
+    const det = m.querySelector("#lfDet").value.trim(), name = m.querySelector("#lfName").value.trim();
+    if (!what.length || !when || !depto) { m.querySelector("#lfErr").textContent = t("lfNeed"); return; }
+    const lines = [t("mHello")];
+    if (jobTitle) lines.push(`${t("mSaw")}: "${jobTitle}"`);
+    lines.push("", `🔨 ${t("mWhat")}: ${what.join(", ")}`, `📅 ${t("mWhen")}: ${t("w_"+when.dataset.v)}`, `📍 ${t("mWhere")}: ${muni ? muni + ", " : ""}${depto}`);
+    if (det) lines.push(`📝 ${t("mDetails")}: ${det}`);
+    if (name) lines.push(`🙋 ${t("mName")}: ${name}`);
+    close();
+    location.href = waLink(lines.join("\n"));
+  };
 }
 
 /* ---------- INSTALL (PWA) ---------- */
