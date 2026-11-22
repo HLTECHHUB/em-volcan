@@ -11,7 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#14284B">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EM Panel">
 <style>
 :root{--blue:#14284B;--blue-d:#0E1D38;--orange:#B8643A;--ink:#16202E;--muted:#5B6678;--bg:#F4F6FA;--card:#fff;--line:#E1E6EF;--green:#1FAF5A;--wa:#25D366;--r:14px}
 *{box-sizing:border-box}
@@ -127,6 +132,11 @@ textarea{min-height:80px;resize:vertical}
 .modal .sheet h3{margin:0 0 10px}
 .modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:120px}
 .sharebtns{display:grid;gap:8px;margin-top:10px}
+.install{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 16px}
+.install img{width:44px;height:44px;border-radius:10px;flex:none}
+.install div{flex:1;font-size:14px;color:var(--muted)}.install b{display:block;color:var(--ink);font-size:15px}
+.steps{margin:6px 0 12px;padding-left:20px;line-height:1.7}
+header.top{padding-top:env(safe-area-inset-top)}
 .spin{text-align:center;padding:40px;color:var(--muted)}
 .back{display:inline-block;margin:16px 0 8px;text-decoration:none;font-weight:600}
 @media (max-width:520px){.brand span{display:none}.mat,.mathead{grid-template-columns:1fr 54px 76px 32px}.brand small{max-width:150px}}
@@ -179,7 +189,11 @@ const I18N = {
     shareText:"✅ Trabajo terminado: {t}\n{c}\n\n¿Necesitas algo así? Escríbenos por WhatsApp 👉 {wa}\nMira el antes y después: {u}",
     shareWa:"Enviar por WhatsApp", shareNative:"Compartir (Facebook, Instagram…)", copy:"Copiar texto y enlace", copied:"Copiado ✓", close:"Cerrar",
     needTitle:"Escribe el nombre del trabajo", saveErr:"No se pudo guardar. Revisa tu conexión.",
-    footer:"Hecho en El Salvador 🇸🇻"
+    footer:"Hecho en El Salvador 🇸🇻",
+    install:"Instalar app", installTitle:"Instala el panel en tu teléfono", installSub:"Ábrelo como app desde tu pantalla de inicio.",
+    iosTitle:"Instalar en iPhone", ios1:"Abre esta página en Safari.", ios2:"Toca el botón Compartir (cuadro con flecha ↑).", ios3:"Elige \"Agregar a pantalla de inicio\".", ios4:"Toca \"Agregar\". ¡Listo! Busca el ícono EM.",
+    andTitle:"Instalar en Android", and1:"Abre esta página en Chrome.", and2:"Toca el menú ⋮ arriba a la derecha.", and3:"Elige \"Instalar app\" o \"Agregar a pantalla principal\".",
+    installed:"App instalada ✓"
   },
   en: {
     tagline:"Home Remodeling · El Salvador", admin:"My panel",
@@ -209,7 +223,11 @@ const I18N = {
     shareText:"✅ Job done: {t}\n{c}\n\nNeed something like this? Message us on WhatsApp 👉 {wa}\nSee the before & after: {u}",
     shareWa:"Send on WhatsApp", shareNative:"Share (Facebook, Instagram…)", copy:"Copy text & link", copied:"Copied ✓", close:"Close",
     needTitle:"Enter the job name", saveErr:"Couldn't save. Check your connection.",
-    footer:"Made in El Salvador 🇸🇻"
+    footer:"Made in El Salvador 🇸🇻",
+    install:"Install app", installTitle:"Install the panel on your phone", installSub:"Open it like an app from your home screen.",
+    iosTitle:"Install on iPhone", ios1:"Open this page in Safari.", ios2:"Tap the Share button (square with ↑ arrow).", ios3:"Choose \"Add to Home Screen\".", ios4:"Tap \"Add\". Done! Look for the EM icon.",
+    andTitle:"Install on Android", and1:"Open this page in Chrome.", and2:"Tap the ⋮ menu at the top right.", and3:"Choose \"Install app\" or \"Add to Home screen\".",
+    installed:"App installed ✓"
   }
 };
 
@@ -304,6 +322,7 @@ let editing = null;
 
 function viewLogin(msg=""){
   $("#app").innerHTML = `<div class="wrap"><div class="login">
+    ${installBanner()}
     <img src="logo.svg" alt=""><h2>${t("login")}</h2>
     <input id="code" placeholder="${t("codePh")}" autocomplete="off" autocapitalize="characters">
     <div class="err">${msg}</div>
@@ -313,6 +332,7 @@ function viewLogin(msg=""){
     try{ if(await rpc("em_check",{p_code:c})){ code=c; store.set("em_code",c); route(); } else viewLogin(t("badCode")); }
     catch(e){ viewLogin(t("saveErr")); }
   };
+  bindInstall();
   $("#go").onclick = go; $("#code").onkeydown = e => { if (e.key === "Enter") go(); };
   $("#code").focus();
 }
@@ -335,6 +355,7 @@ function renderAdmin(){
   $("#app").innerHTML = `<div class="wrap" style="padding-top:18px">
     <div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">${t("jobs")}</h2>
       <div style="display:flex;gap:8px"><button class="btn ghost sm" id="out">${t("logout")}</button><button class="btn org sm" id="new">${t("newJob")}</button></div></div>
+    ${installBanner()}
     <div class="stats">
       <div class="stat"><small>${t("stJobs")}</small><b>${jobs.length}</b></div>
       <div class="stat"><small>${t("stCharged")}</small><b>${money(charged)}</b></div>
@@ -346,6 +367,7 @@ function renderAdmin(){
       <select id="st"><option value="">${t("all")}</option>${["pendiente","en_progreso","terminado","cobrado"].map(s=>`<option value="${s}" ${filter.st===s?"selected":""}>${t(s)}</option>`).join("")}</select></div>
     <div class="card" id="list"></div>
   </div><footer>${CFG.name} · ${t("footer")}</footer>`;
+  bindInstall();
   $("#out").onclick = ()=>{ store.del("em_code"); code=""; location.hash="#/"; };
   $("#new").onclick = ()=>{ editing = blankJob(); location.hash="#/admin/job"; };
   $("#q").oninput = e => { filter.q=e.target.value; drawList(); };
@@ -520,6 +542,32 @@ async function openShare(){
   $("#sX").onclick = () => m.remove();
   m.onclick = e => { if(e.target===m) m.remove(); };
 }
+
+/* ---------- INSTALL (PWA) ---------- */
+let installEvt = null;
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+window.addEventListener("appinstalled", () => { installEvt = null; toast(t("installed")); document.querySelectorAll(".install").forEach(x => x.remove()); });
+function installBanner(){
+  if (isStandalone()) return "";
+  return `<div class="install"><img src="icon-192.png" alt=""><div><b>${t("installTitle")}</b>${t("installSub")}</div>
+    <button type="button" class="btn org sm" data-install>📲 ${t("install")}</button></div>`;
+}
+function bindInstall(){ document.querySelectorAll("[data-install]").forEach(b => b.onclick = doInstall); }
+async function doInstall(){
+  if (installEvt) { installEvt.prompt(); await installEvt.userChoice.catch(()=>{}); installEvt = null; return; }
+  const ios = isIOS();
+  const steps = ios ? ["ios1","ios2","ios3","ios4"] : ["and1","and2","and3"];
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="sheet"><h3>${t(ios ? "iosTitle" : "andTitle")}</h3>
+    <ol class="steps">${steps.map(k => `<li>${t(k)}</li>`).join("")}</ol>
+    <button class="btn pri" style="width:100%">${t("close")}</button></div>`;
+  document.body.appendChild(m);
+  m.querySelector("button").onclick = () => m.remove();
+  m.onclick = e => { if (e.target === m) m.remove(); };
+}
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 /* ---------- ROUTER ---------- */
 function route(){
