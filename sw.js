@@ -1,8 +1,8 @@
 // Emerson Mendoza panel – service worker
 // Network first for the app files (always get the newest version), cached copy when offline.
 // Supabase/data requests are never cached.
-const CACHE = "em-panel-v2";
-const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/logo.svg", "/logo-horizontal-white.svg", "/icon-192.png", "/icon-512.png", "/pipeline.js", "/pdf-lib.min.js", "/logo-horizontal.png"];
+const CACHE = "em-panel-v3";
+const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/logo.svg", "/logo-horizontal-white.svg", "/icon-192.png", "/icon-512.png", "/pipeline.js", "/business.js", "/pdf-lib.min.js", "/logo-horizontal.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

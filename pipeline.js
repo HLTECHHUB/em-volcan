@@ -7,7 +7,7 @@ Object.assign(I18N.es, {
   r_trabajo_iniciado:"Trabajo iniciado", r_trabajo_finalizado:"Trabajo finalizado", r_descartada:"Descartada",
   noReqs:"Aún no hay solicitudes. Llegan aquí cuando alguien llena el formulario de la página, o agrégalas tú con \"+ Nueva solicitud\".",
   noName:"Sin nombre", fromWeb:"Desde la página web", manual:"Agregada a mano", saw:"Vio el trabajo",
-  reqInfo:"Datos del cliente", rName:"Nombre", rPhone:"Teléfono / WhatsApp", rWhat:"¿Qué quiere remodelar?", rWhen:"¿Para cuándo?",
+  reqInfo:"Datos del cliente", rName:"Nombre", rPhone:"Teléfono / WhatsApp", rWhat:"¿Qué necesita?", rWhen:"¿Para cuándo?",
   rDepto:"Departamento", rMuni:"Municipio / colonia / dirección", rDetails:"Detalles",
   progress:"Progreso", nextStep:"Siguiente paso", chatClient:"Escribir al cliente", callClient:"Llamar",
   ns_nueva:"Prepara la propuesta con precios, tiempo y condiciones.", ns_nueva_has:"La propuesta está lista. Envíala al cliente por WhatsApp o en PDF.",
@@ -25,18 +25,18 @@ Object.assign(I18N.es, {
   propTitle:"Propuesta", pNumber:"No.", pAuto:"(se asigna al guardar)", pDate:"Fecha", pValid:"Válida por (días)", pLang:"Idioma del documento",
   pClient:"Cliente", pAddress:"Dirección del trabajo", pProject:"Proyecto", pTitle:"Título del proyecto", pScope:"Alcance del trabajo",
   pScopePh:"Describe qué se va a hacer, paso a paso.", pItems:"Partidas (mano de obra y materiales)",
-  pType:"Tipo", tLabor:"Mano de obra", tMat:"Material", pDesc:"Descripción", pQty:"Cant.", pUnit:"Unidad", pPrice:"Precio $", pAddItem:"+ Agregar partida",
-  pLaborT:"Mano de obra", pMatT:"Materiales", pSubtotal:"Subtotal", pDiscount:"Descuento ($)", pIva:"Incluir IVA (13%)", pTotal:"TOTAL",
+  pType:"Tipo", tLabor:"Mano de obra", tMat:"Material", pDesc:"Descripción", pQty:"Cant.", pUnit:"Unidad", pPrice:"Precio {cur}", pAddItem:"+ Agregar partida",
+  pLaborT:"Mano de obra", pMatT:"Materiales", pSubtotal:"Subtotal", pDiscount:"Descuento ({cur})", pIva:"Incluir {tax} ({pct}%)", pTotal:"TOTAL",
   pTime:"Tiempo", pStart:"Inicio estimado", pDuration:"Duración (días hábiles)",
   pPay:"Pago", pDeposit:"Anticipo (%)", pPayTerms:"Forma de pago", pWarranty:"Garantía",
   pIncl:"Incluye", pExcl:"No incluye", pNotes:"Notas y condiciones",
   savePdf:"Descargar PDF", sharePdf:"Enviar PDF", sendSummary:"Enviar resumen por WhatsApp", makingPdf:"Creando PDF…",
   propSaved:"Propuesta guardada ✓", autoSent:"Estado: Propuesta enviada",
   shareHow:"Enviar propuesta", shareHowSub:"\"Enviar PDF\" abre el menú del teléfono: elige WhatsApp y el cliente.",
-  defWarranty:"3 meses de garantía en mano de obra.",
-  defIncl:"Mano de obra, materiales listados en esta propuesta, limpieza del área al finalizar.",
-  defExcl:"Permisos municipales, trabajos no descritos en esta propuesta, reparaciones ocultas descubiertas durante la obra (se cotizan aparte).",
-  defNotes:"Los precios pueden cambiar si cambia el alcance del trabajo. Materiales adicionales se cotizan por separado. El cliente da acceso al área de trabajo y a agua y electricidad.",
+  defWarranty:"Garantía sobre el trabajo realizado.",
+  defIncl:"Mano de obra y materiales listados en esta propuesta.",
+  defExcl:"Trabajos no descritos en esta propuesta.",
+  defNotes:"Los precios pueden cambiar si cambia el alcance del trabajo. Lo adicional se cotiza por separado.",
   defPay:"{d}% de anticipo para materiales al aceptar. Saldo al finalizar el trabajo.",
   sumHello:"Hola {n}, aquí está su propuesta", sumValid:"Válida hasta", sumDeposit:"Anticipo",
   unitDef:"global"
@@ -47,7 +47,7 @@ Object.assign(I18N.en, {
   r_trabajo_iniciado:"Job started", r_trabajo_finalizado:"Job finished", r_descartada:"Discarded",
   noReqs:"No requests yet. They show up here when someone fills out the website form, or add one with \"+ New request\".",
   noName:"No name", fromWeb:"From the website", manual:"Added by hand", saw:"Saw the job",
-  reqInfo:"Client details", rName:"Name", rPhone:"Phone / WhatsApp", rWhat:"What to remodel?", rWhen:"When?",
+  reqInfo:"Client details", rName:"Name", rPhone:"Phone / WhatsApp", rWhat:"What do they need?", rWhen:"When?",
   rDepto:"Department", rMuni:"Town / neighborhood / address", rDetails:"Details",
   progress:"Progress", nextStep:"Next step", chatClient:"Message client", callClient:"Call",
   ns_nueva:"Prepare the proposal with prices, timing and terms.", ns_nueva_has:"The proposal is ready. Send it to the client on WhatsApp or as a PDF.",
@@ -65,18 +65,18 @@ Object.assign(I18N.en, {
   propTitle:"Proposal", pNumber:"No.", pAuto:"(assigned on save)", pDate:"Date", pValid:"Valid for (days)", pLang:"Document language",
   pClient:"Client", pAddress:"Job address", pProject:"Project", pTitle:"Project title", pScope:"Scope of work",
   pScopePh:"Describe what will be done, step by step.", pItems:"Line items (labor and materials)",
-  pType:"Type", tLabor:"Labor", tMat:"Material", pDesc:"Description", pQty:"Qty", pUnit:"Unit", pPrice:"Price $", pAddItem:"+ Add line",
-  pLaborT:"Labor", pMatT:"Materials", pSubtotal:"Subtotal", pDiscount:"Discount ($)", pIva:"Include VAT (13%)", pTotal:"TOTAL",
+  pType:"Type", tLabor:"Labor", tMat:"Material", pDesc:"Description", pQty:"Qty", pUnit:"Unit", pPrice:"Price {cur}", pAddItem:"+ Add line",
+  pLaborT:"Labor", pMatT:"Materials", pSubtotal:"Subtotal", pDiscount:"Discount ({cur})", pIva:"Include {tax} ({pct}%)", pTotal:"TOTAL",
   pTime:"Timing", pStart:"Estimated start", pDuration:"Duration (work days)",
   pPay:"Payment", pDeposit:"Deposit (%)", pPayTerms:"Payment terms", pWarranty:"Warranty",
   pIncl:"Includes", pExcl:"Not included", pNotes:"Notes & conditions",
   savePdf:"Download PDF", sharePdf:"Send PDF", sendSummary:"Send summary on WhatsApp", makingPdf:"Creating PDF…",
   propSaved:"Proposal saved ✓", autoSent:"Status: Proposal sent",
   shareHow:"Send proposal", shareHowSub:"\"Send PDF\" opens your phone's share menu: pick WhatsApp and the client.",
-  defWarranty:"3-month warranty on labor.",
-  defIncl:"Labor, materials listed in this proposal, cleanup of the work area when finished.",
-  defExcl:"Municipal permits, work not described in this proposal, hidden damage found during the work (quoted separately).",
-  defNotes:"Prices may change if the scope of work changes. Additional materials are quoted separately. Client provides access to the work area, water and electricity.",
+  defWarranty:"Warranty on the work performed.",
+  defIncl:"Labor and materials listed in this proposal.",
+  defExcl:"Work not described in this proposal.",
+  defNotes:"Prices may change if the scope of work changes. Anything additional is quoted separately.",
   defPay:"{d}% deposit for materials on acceptance. Balance when the job is finished.",
   sumHello:"Hi {n}, here is your proposal", sumValid:"Valid until", sumDeposit:"Deposit",
   unitDef:"lot"
@@ -88,19 +88,23 @@ const JOB_FOR = { propuesta_aceptada:"pendiente", trabajo_iniciado:"en_progreso"
 let reqs = [], reqsOk = true, editingReq = null, reqFilter = "";
 
 async function loadReqs(){
-  try { reqs = await rpc("em_list_requests",{p_code:code}) || []; reqsOk = true; }
+  try { reqs = await orpc("list_requests") || []; reqsOk = true; }
   catch(e){ reqs = []; reqsOk = false; }
 }
 const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const addDays = (iso, n) => { const d = new Date(iso+"T12:00:00"); d.setDate(d.getDate()+Number(n||0)); return d.toISOString().slice(0,10); };
-const fmtDate = iso => { if(!iso) return ""; const d = new Date(iso.length>10 ? iso : iso+"T12:00:00"); return d.toLocaleDateString(lang==="es"?"es-SV":"en-US",{day:"numeric",month:"short",year:"numeric"}); };
+const fmtDate = iso => { if(!iso) return ""; const d = new Date(iso.length>10 ? iso : iso+"T12:00:00"); return d.toLocaleDateString(locOf(lang),{day:"numeric",month:"short",year:"numeric"}); };
 const digits = s => String(s||"").replace(/\D/g,"");
-const waNum = s => { const d = digits(s); return d.length === 8 ? "503"+d : d; };
+const waNum = s => { const d = digits(s), P = (BIZ && BIZ.profile) || {}; return (P.calling_code && d.length === Number(P.local_digits)) ? P.calling_code + d : d; };
+const taxPct = () => Number(BIZ && BIZ.profile.tax_pct) || 0;
+const taxName = L => ((BIZ && BIZ.profile.tax_name) || {})[L] || "Tax";
+const locOf = L => L === "en" ? "en-US" : "es";
 
 function adminTabs(active){
   const n = reqs.filter(r=>r.status==="nueva").length;
   return `<div class="tabs"><a href="#/admin" class="${active==="reqs"?"on":""}">${t("tabReqs")}${n?` <span class="badge">${n}</span>`:""}</a>
-    <a href="#/admin/trabajos" class="${active==="jobs"?"on":""}">${t("tabJobs")}</a></div>`;
+    <a href="#/admin/trabajos" class="${active==="jobs"?"on":""}">${t("tabJobs")}</a>
+    <a href="#/admin/negocio" class="${active==="biz"?"on":""}">${t("tabBiz")}</a></div>`;
 }
 
 function propTotals(p){
@@ -109,7 +113,7 @@ function propTotals(p){
   const labor = items.filter(i=>i.type!=="mat").reduce((s,i)=>s+line(i),0);
   const mat = items.filter(i=>i.type==="mat").reduce((s,i)=>s+line(i),0);
   const sub = labor+mat, disc = Math.min(Number(p?.discount)||0, sub);
-  const iva = p?.iva ? (sub-disc)*0.13 : 0;
+  const iva = p?.iva ? (sub-disc)*taxPct()/100 : 0;
   const total = sub-disc+iva;
   const deposit = total*(Number(p?.deposit_pct)||0)/100;
   return {labor, mat, sub, disc, iva, total, deposit, line};
@@ -133,9 +137,9 @@ function renderReqs(){
     </div>
     <div class="toolbar"><select id="rf" style="flex:1"><option value="">${t("all")}</option>${REQ_ALL.map(s=>`<option value="${s}" ${reqFilter===s?"selected":""}>${t("r_"+s)}</option>`).join("")}</select></div>
     <div class="card" id="rlist"></div>
-  </div><footer>${CFG.name} · ${t("footer")}</footer>`;
+  </div><footer>${footerTxt()}</footer>`;
   bindInstall();
-  $("#out").onclick = ()=>{ store.del("em_code"); code=""; location.hash="#/"; };
+  $("#out").onclick = ()=>{ clearCode(); location.hash="#/"; };
   $("#newReq").onclick = ()=>{ editingReq = {id:"",source:"manual",status:"nueva",name:"",phone:"",what:"",when_text:"",depto:"",muni:"",details:"",proposal:null,job_id:null}; location.hash="#/admin/solicitud"; };
   $("#rf").onchange = e => { reqFilter = e.target.value; drawReqs(); };
   drawReqs();
@@ -165,7 +169,7 @@ function readReqForm(){
   return r;
 }
 async function saveReq(r){
-  const id = await rpc("em_save_request",{p_code:code,p:r});
+  const id = await orpc("save_request",{p:r});
   await loadReqs();
   editingReq = JSON.parse(JSON.stringify(reqs.find(x=>x.id===id) || {...r, id}));
   return editingReq;
@@ -203,11 +207,11 @@ function viewReq(){
   <form class="jf rq" onsubmit="return false"><div class="fs"><h3>${t("reqInfo")}
       ${wa?`<span style="display:flex;gap:6px"><a class="btn wa sm" href="${wa}" target="_blank" rel="noopener">${WA_ICON}</a><a class="btn ghost sm" href="tel:${esc(r.phone)}">📞</a></span>`:""}</h3>
     <div class="row"><label>${t("rName")}<input name="name" value="${esc(r.name)}"></label>
-      <label>${t("rPhone")}<input name="phone" type="tel" value="${esc(r.phone)}" placeholder="7000 0000"></label></div>
+      <label>${t("rPhone")}<input name="phone" type="tel" value="${esc(r.phone)}" ></label></div>
     <label style="margin-top:10px">${t("rWhat")}<input name="what" value="${esc(r.what)}"></label>
     <div class="row" style="margin-top:10px"><label>${t("rWhen")}<input name="when_text" value="${esc(r.when_text)}"></label>
-      <label>${t("rDepto")}<select name="depto"><option value=""></option>${DEPTOS.map(d=>`<option ${r.depto===d?"selected":""}>${d}</option>`).join("")}</select></label></div>
-    <label style="margin-top:10px">${t("rMuni")}<input name="muni" value="${esc(r.muni)}"></label>
+      <label>${esc(t("rDepto"))}${regions().length ? `<select name="depto"><option value=""></option>${regions().map(d=>`<option ${r.depto===d?"selected":""}>${esc(d)}</option>`).join("")}</select>` : `<input name="depto" value="${esc(r.depto)}">`}</label></div>
+    <label style="margin-top:10px">${esc(t("rMuni"))}<input name="muni" value="${esc(r.muni)}"></label>
     <label style="margin-top:10px">${t("rDetails")}<textarea name="details">${esc(r.details)}</textarea></label>
   </div>
   <div class="fs"><h3>${t("changeStatus")}</h3>
@@ -224,7 +228,7 @@ function viewReq(){
   };
   if ($("#delReq")) $("#delReq").onclick = async () => {
     if(!confirm(t("confirmDelReq"))) return;
-    try { await rpc("em_delete_request",{p_code:code,p_id:r.id}); editingReq=null; location.hash="#/admin"; } catch(e){ toast(t("saveErr")); }
+    try { await orpc("delete_request",{p_id:r.id}); editingReq=null; location.hash="#/admin"; } catch(e){ toast(t("saveErr")); }
   };
   document.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { editingReq = readReqForm(); setReqStatus(b.dataset.st); });
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
@@ -255,7 +259,7 @@ async function setReqStatus(ns){
       if (ns==="trabajo_iniciado" && !job.start_date) job.start_date = todayISO();
       if (ns==="trabajo_finalizado" && !job.end_date) job.end_date = todayISO();
       created = !r.job_id;
-      r.job_id = await rpc("em_save_job",{p_code:code,p_job:job});
+      r.job_id = await orpc("save_job",{p_job:job});
       await loadJobs();
     }
     r.status = ns;
@@ -297,7 +301,7 @@ function viewProp(){
     <div class="fs"><h3>${t("pItems")}</h3><div id="items"></div>
       <button type="button" class="btn ghost sm" id="addItem">${t("pAddItem")}</button>
       <div class="row" style="margin-top:12px">${F("discount",t("pDiscount"),"number",'step="0.01" inputmode="decimal"')}
-        <label class="switch" style="align-self:end;padding-bottom:10px"><input type="checkbox" name="iva" ${p.iva?"checked":""}> ${t("pIva")}</label></div>
+        ${taxPct()?`<label class="switch" style="align-self:end;padding-bottom:10px"><input type="checkbox" name="iva" ${p.iva?"checked":""}> ${t("pIva")}</label>`:""}</div>
       <div class="totals" id="tots"></div></div>
     <div class="fs"><h3>${t("pTime")}</h3><div class="row">${F("start_date",t("pStart"),"date")}${F("duration_days",t("pDuration"),"number",'inputmode="numeric"')}</div></div>
     <div class="fs"><h3>${t("pPay")}</h3><div class="row">${F("deposit_pct",t("pDeposit"),"number",'inputmode="numeric"')}</div>
@@ -338,7 +342,7 @@ function readProp(){
   const f = document.querySelector("form.pf"); if(!f) return editingReq.proposal;
   const p = {...editingReq.proposal};
   ["client_name","client_phone","address","date","valid_days","title","scope","discount","start_date","duration_days","deposit_pct","pay_terms","warranty","includes","excludes","notes","lang"].forEach(k => p[k] = f.elements[k].value);
-  p.iva = f.elements.iva.checked;
+  p.iva = f.elements.iva ? f.elements.iva.checked : false;
   p.items = [...document.querySelectorAll("#items .item")].map(row => {
     const o = {}; row.querySelectorAll("[data-k]").forEach(el => o[el.dataset.k] = el.value); return o; });
   editingReq.proposal = p;
@@ -349,7 +353,7 @@ function propCalc(){
   document.querySelectorAll("#items .item").forEach((row,n) => row.querySelector(".lt").textContent = money(T.line(p.items[n])));
   $("#tots").innerHTML = `<div><span>${t("pLaborT")}</span><span>${money(T.labor)}</span></div><div><span>${t("pMatT")}</span><span>${money(T.mat)}</span></div>
     <div><span>${t("pSubtotal")}</span><span>${money(T.sub)}</span></div>${T.disc?`<div><span>${t("pDiscount")}</span><span>-${money(T.disc)}</span></div>`:""}
-    ${p.iva?`<div><span>IVA 13%</span><span>${money(T.iva)}</span></div>`:""}<div class="grand"><span>${t("pTotal")}</span><span>${money(T.total)}</span></div>
+    ${p.iva?`<div><span>${esc(taxName(lang))} ${taxPct()}%</span><span>${money(T.iva)}</span></div>`:""}<div class="grand"><span>${t("pTotal")}</span><span>${money(T.total)}</span></div>
     ${T.deposit?`<div><span>${t("sumDeposit")} ${esc(p.deposit_pct)}%</span><span>${money(T.deposit)}</span></div>`:""}`;
 }
 async function saveProp(stay){
@@ -370,8 +374,8 @@ function propSummary(r){
     `${L.pTotal}: *${money(T.total)}*` ];
   if (T.deposit) lines.push(`${L.sumDeposit} (${p.deposit_pct}%): ${money(T.deposit)}`);
   if (p.duration_days) lines.push(`${L.pDuration}: ${p.duration_days}`);
-  if (p.date && p.valid_days) lines.push(`${L.sumValid}: ${new Date(addDays(p.date,p.valid_days)+"T12:00:00").toLocaleDateString(p.lang==="en"?"en-US":"es-SV",{day:"numeric",month:"long",year:"numeric"})}`);
-  lines.push("", `Emerson Mendoza · ${CFG.phoneLabel}`);
+  if (p.date && p.valid_days) lines.push(`${L.sumValid}: ${new Date(addDays(p.date,p.valid_days)+"T12:00:00").toLocaleDateString(locOf(p.lang),{day:"numeric",month:"long",year:"numeric"})}`);
+  lines.push("", [CFG.name, CFG.phoneLabel].filter(Boolean).join(" · "));
   return lines.join("\n");
 }
 function openPropShare(r){
@@ -425,12 +429,14 @@ const PDFT = {
 async function makePDF(r){
   await loadPdfLib();
   const {PDFDocument, StandardFonts, rgb} = PDFLib;
-  const p = r.proposal, T = propTotals(p), L = PDFT[p.lang==="en"?"en":"es"], loc = p.lang==="en"?"en-US":"es-SV";
-  const NAVY = rgb(0.078,0.157,0.294), COPPER = rgb(0.722,0.392,0.227), INK = rgb(0.086,0.125,0.18), MUTED = rgb(0.36,0.4,0.47), LINE = rgb(0.88,0.9,0.94), SOFT = rgb(0.965,0.953,0.933);
+  const p = r.proposal, T = propTotals(p), L = PDFT[p.lang==="en"?"en":"es"], loc = locOf(p.lang), pl = p.lang==="en"?"en":"es", biz = ((BIZ.profile.t||{})[pl]||{}).bizType || "";
+  const c1 = hex2rgb(ensureDark((BIZ.profile.colors||{}).primary)).map(v=>v/255), c2 = hex2rgb((BIZ.profile.colors||{}).accent).map(v=>v/255);
+  const NAVY = rgb(...c1), COPPER = rgb(...c2), INK = rgb(0.086,0.125,0.18), MUTED = rgb(0.36,0.4,0.47), LINE = rgb(0.88,0.9,0.94), SOFT = rgb(0.965,0.953,0.933);
   const doc = await PDFDocument.create();
-  doc.setTitle(`${L.doc} ${p.number||""} – ${p.title||""}`); doc.setAuthor("Emerson Mendoza");
+  doc.setTitle(`${L.doc} ${p.number||""} – ${p.title||""}`); doc.setAuthor(CFG.name);
   const fR = await doc.embedFont(StandardFonts.Helvetica), fB = await doc.embedFont(StandardFonts.HelveticaBold);
-  const logo = await doc.embedPng(await (await fetch("logo-horizontal.png")).arrayBuffer());
+  let logo = null;
+  if (CFG.logo) { try { const buf = await (await fetch(CFG.logo)).arrayBuffer(); try { logo = await doc.embedPng(buf); } catch(e){ logo = await doc.embedJpg(buf); } } catch(e){ logo = null; } }
   const W = 612, H = 792, M = 48, CW = W - 2*M;
   const clean = s => String(s ?? "").replace(/²/g,"2").replace(/³/g,"3").replace(/\r/g,"").replace(/\t/g," ").replace(/[^\n\x20-\x7E\xA0-\xFF–—‘’“”•…€]/g,"");
   const fd = iso => iso ? new Date(iso+"T12:00:00").toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"}) : "";
@@ -450,8 +456,10 @@ async function makePDF(r){
 
   newPage();
   // header
-  const lw = 210, lh = lw * logo.height / logo.width;
-  page.drawImage(logo, {x:M-6, y:y-lh+8, width:lw, height:lh});
+  let lw = 210, lh = logo ? lw * logo.height / logo.width : 30;
+  if (logo && lh > 64) { lh = 64; lw = lh * logo.width / logo.height; }
+  if (logo) page.drawImage(logo, {x:M-6, y:y-lh+8, width:lw, height:lh});
+  else text(CFG.name, M, y-18, {size:20, bold:true, color:NAVY});
   text(L.doc, W-M-width(L.doc,22,true), y-16, {size:22, bold:true, color:NAVY});
   const meta = [[L.no, p.number||"—"], [L.date, fd(p.date)], [L.valid, p.valid_days ? fd(addDays(p.date,p.valid_days)) : "—"]];
   let my = y - 34; meta.forEach(([k,v]) => { const s = `${k}: `; const vw = width(v,9.5,true);
@@ -463,7 +471,7 @@ async function makePDF(r){
   const colW = CW/2 - 10;
   text(L.to, M, y, {size:8.5, bold:true, color:MUTED}); text(L.from, M+CW/2+10, y, {size:8.5, bold:true, color:MUTED}); y -= 14;
   const left = [[p.client_name||"—", true], [p.client_phone, false], [p.address, false]].filter(a=>a[0]);
-  const right = [["Emerson Mendoza", true], [L.biz, false], [CFG.phoneLabel + " (WhatsApp)", false], ["El Salvador", false]];
+  const right = [[CFG.name, true], [biz, false], [CFG.phoneLabel ? CFG.phoneLabel + " (WhatsApp)" : "", false], [BIZ.profile.country_name || "", false]].filter(a => a[0]);
   let ly = y, ry = y;
   left.forEach(([s,b]) => wrap(s, b?11:10, colW, b).forEach(l => { text(l, M, ly, {size:b?11:10, bold:b}); ly -= 14; }));
   right.forEach(([s,b]) => { text(s, M+CW/2+10, ry, {size:b?11:10, bold:b}); ry -= 14; });
@@ -500,7 +508,7 @@ async function makePDF(r){
     else { text(k, W-M-210, y, {size:10, color:MUTED}); text(v, W-M-10-width(v,10), y, {size:10}); y -= 16; } };
   y -= 4;
   if (T.labor && T.mat) { trow(L.labor, money(T.labor)); trow(L.mat, money(T.mat)); }
-  trow(L.sub, money(T.sub)); if (T.disc) trow(L.disc, "-"+money(T.disc)); if (p.iva) trow(L.iva, money(T.iva));
+  trow(L.sub, money(T.sub)); if (T.disc) trow(L.disc, "-"+money(T.disc)); if (p.iva) trow(`${taxName(pl)} ${taxPct()}%`, money(T.iva));
   y -= 2; trow(L.grand, money(T.total), true);
 
   // timing & payment
@@ -522,14 +530,14 @@ async function makePDF(r){
 
   // acceptance
   ensure(110); section(L.accept); para(L.acceptTx, M, CW, 9.5, MUTED); y -= 34;
-  [[M, L.sigC], [M+CW/2+10, L.sigE]].forEach(([x, lab]) => {
+  [[M, L.sigC], [M+CW/2+10, CFG.name]].forEach(([x, lab]) => {
     page.drawLine({start:{x,y}, end:{x:x+colW,y}, thickness:0.8, color:INK});
     text(lab, x, y-13, {size:9, color:MUTED}); text(`${L.sigDate}: ____________`, x, y-27, {size:9, color:MUTED}); });
 
   // footer on every page
   pages.forEach((pg, n) => {
     pg.drawLine({start:{x:M,y:M-6}, end:{x:W-M,y:M-6}, thickness:0.6, color:LINE});
-    const f1 = `Emerson Mendoza · ${L.biz} · ${CFG.phoneLabel} · El Salvador`, f2 = `${L.page} ${n+1} / ${pages.length}`;
+    const f1 = [CFG.name, biz, CFG.phoneLabel, BIZ.profile.country_name].filter(Boolean).join(" · "), f2 = `${L.page} ${n+1} / ${pages.length}`;
     pg.drawText(clean(f1), {x:M, y:M-20, size:8, font:fR, color:MUTED});
     pg.drawText(f2, {x:W-M-fR.widthOfTextAtSize(f2,8), y:M-20, size:8, font:fR, color:MUTED});
   });

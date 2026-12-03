@@ -38,6 +38,24 @@ header.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
 .iconbtn{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:13px;text-decoration:none}
 .hero{background:linear-gradient(160deg,var(--blue) 0%,var(--blue-d) 100%);color:#fff;padding:36px 0 44px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:var(--orange);opacity:.10}
+.logoplate{display:inline-block;background:#fff;border-radius:16px;padding:12px 18px;margin:0 0 22px}
+.logoplate img{display:block;max-height:64px;max-width:280px;object-fit:contain}
+.wordmark{font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(28px,6vw,42px);font-weight:700;margin:0 0 18px;line-height:1.1}
+body.plat .brand,body.plat #adminLink{visibility:hidden}
+.hint{font-size:12px;color:var(--muted);margin-top:4px;font-weight:400}
+.biling{margin-top:10px}.biling .bl{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.biling .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.biling small{font-weight:600;opacity:.7}
+@media (max-width:560px){.biling .two{grid-template-columns:1fr}}
+.slugrow{display:flex;align-items:center;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.slugrow span{padding:10px 0 10px 12px;color:var(--muted);font-weight:400;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.slugrow input{border:0!important;margin:0!important;border-radius:0!important;padding-left:2px!important}
+.pv{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.pvbar{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff}
+.pvbar img{width:34px;height:34px;border-radius:9px}.pvbar b{flex:1;font-family:Lora,Georgia,serif;font-style:italic;font-size:18px}
+.pvbar span{border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+input[type=color]{padding:2px!important;height:42px;cursor:pointer}
+.bigcode{font-size:30px;font-weight:800;letter-spacing:5px;text-align:center;background:var(--bg);border-radius:12px;padding:16px;margin:6px 0;font-family:ui-monospace,Menlo,monospace;user-select:all}
+.linkrow{display:grid;gap:4px;margin-bottom:12px}.linkrow a{word-break:break-all;font-size:14px}.linkrow .btn{justify-self:start}
 .hero h1,h2{font-family:Lora,Georgia,serif}
 .hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 10px;line-height:1.1}
 .hero p{margin:0 0 22px;opacity:.9;max-width:560px;font-size:17px}
@@ -176,7 +194,7 @@ header.top{padding-top:env(safe-area-inset-top)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#/"><img class="ic" src="logo.svg" alt=""><span><b class="nm">Emerson Mendoza</b><small data-t="tagline"></small></span></a>
+  <a class="brand" href="#/"><img class="ic" id="brandIc" src="logo.svg" alt=""><span><b class="nm" id="brandNm">Emerson Mendoza</b><small data-t="tagline"></small></span></a>
   <div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div>
   <a class="iconbtn" id="adminLink" href="#/admin" data-t="admin"></a>
 </div></header>
@@ -187,32 +205,35 @@ header.top{padding-top:env(safe-area-inset-top)}
 const CFG = {
   url: "https://tlvnolvfrujhlrffdmeb.supabase.co",
   key: "sb_publishable_XhqF67Pd3r45F90d53xPZw_8qUXNLRn",
-  wa: "50360637322",
-  phoneLabel: "+503 6063 7322",
-  name: "Emerson Mendoza"
+  // business details are loaded from the database (see business.js)
+  wa: "", phoneLabel: "", name: "", icon: "logo.svg", logo: "", logoDark: ""
 };
+// Which business this page shows: ?b=<slug>. With no ?b the DEFAULT_SLUG business is shown (Emerson).
+// Set DEFAULT_SLUG to "" to make the bare address show the "create your page" screen instead.
+const DEFAULT_SLUG = "emerson";
+const SLUG = (new URLSearchParams(location.search).get("b") || "").toLowerCase().replace(/[^a-z0-9-]/g,"") || DEFAULT_SLUG;
+let BIZ = null;
 
 const I18N = {
   es: {
-    tagline:"Remodelación de Casas · El Salvador", admin:"Mi panel",
-    heroTitle:"Remodelamos tu casa con calidad y a tiempo.",
-    heroSub:"Cocinas, baños, pisos, techos, pintura y acabados. Trabajo de calidad en todo El Salvador.",
-    s1:"Cocinas", s2:"Baños", s3:"Pisos y cerámica", s4:"Techos", s5:"Pintura", s6:"Acabados",
+    tagline:"", admin:"Mi panel",
+    heroTitle:"Bienvenido. Cuéntanos qué necesitas.",
+    heroSub:"Escríbenos por WhatsApp y te respondemos pronto.",
     waCta:"Cotiza por WhatsApp", ourWork:"Nuestros trabajos", noShared:"Pronto verás aquí nuestros trabajos terminados.",
     before:"Antes", after:"Después", likeThis:"¿Quieres un trabajo así?", likeThisSub:"Escríbenos y te damos una cotización sin compromiso.",
-    waMsgGeneral:"¡Hola Emerson! Quiero una cotización para un trabajo en mi casa.",
-    waMsgJob:"¡Hola Emerson! Vi el trabajo \"{t}\" y quiero una cotización para algo similar.",
+    waMsgGeneral:"¡Hola {n}! Quiero una cotización.",
+    waMsgJob:"¡Hola {n}! Vi el trabajo \"{t}\" y quiero una cotización para algo similar.",
     back:"← Volver", notFound:"Este trabajo no está disponible.", loading:"Cargando…",
     login:"Entrar al panel", codePh:"CÓDIGO", enter:"Entrar", badCode:"Código incorrecto", logout:"Salir",
     jobs:"Trabajos", newJob:"+ Nuevo trabajo", search:"Buscar trabajo o cliente…", all:"Todos",
     pendiente:"Pendiente", en_progreso:"En progreso", terminado:"Terminado", cobrado:"Cobrado",
     stJobs:"Trabajos", stCharged:"Cobrado total", stMat:"Materiales", stProfit:"Ganancia", stHours:"Horas",
     noJobs:"Aún no hay trabajos. Toca \"+ Nuevo trabajo\" para empezar.",
-    details:"Detalles", title:"Trabajo", titlePh:"Ej. Reparar techo de lámina", client:"Cliente", phone:"Teléfono cliente",
-    location:"Lugar", locationPh:"Ej. Santa Tecla, La Libertad", status:"Estado", notes:"Notas",
-    money:"Precio y tiempo", price:"Precio cobrado ($)", start:"Inicio", end:"Fin", hours:"Horas trabajadas",
-    materials:"Materiales", matName:"Material", qty:"Cant.", cost:"Costo $", addMat:"+ Agregar material", matTotal:"Total materiales",
-    profit:"Ganancia", perHour:"$/hora", days:"Días",
+    details:"Detalles", title:"Trabajo", titlePh:"Ej. Nombre del trabajo", client:"Cliente", phone:"Teléfono cliente",
+    location:"Lugar", locationPh:"Ej. Ciudad o colonia", status:"Estado", notes:"Notas",
+    money:"Precio y tiempo", price:"Precio cobrado ({cur})", start:"Inicio", end:"Fin", hours:"Horas trabajadas",
+    materials:"Materiales", matName:"Material", qty:"Cant.", cost:"Costo {cur}", addMat:"+ Agregar material", matTotal:"Total materiales",
+    profit:"Ganancia", perHour:"{cur}/hora", days:"Días",
     photos:"Fotos", beforePh:"Fotos de antes", afterPh:"Fotos de después", addPhoto:"+ Foto",
     publish:"Publicar", shareToggle:"Mostrar este trabajo en la página pública", caption:"Texto para clientes",
     captionPh:"Ej. Cambiamos 20 láminas y sellamos goteras. ¡Listo antes de las lluvias!",
@@ -221,38 +242,36 @@ const I18N = {
     shareText:"✅ Trabajo terminado: {t}\n{c}\n\n¿Necesitas algo así? Escríbenos por WhatsApp 👉 {wa}\nMira el antes y después: {u}",
     shareWa:"Enviar por WhatsApp", shareNative:"Compartir (Facebook, Instagram…)", copy:"Copiar texto y enlace", copied:"Copiado ✓", close:"Cerrar",
     needTitle:"Escribe el nombre del trabajo", saveErr:"No se pudo guardar. Revisa tu conexión.",
-    footer:"Hecho en El Salvador 🇸🇻",
+    footer:"",
     install:"Instalar app", installTitle:"Instala el panel en tu teléfono", installSub:"Ábrelo como app desde tu pantalla de inicio.",
-    iosTitle:"Instalar en iPhone", ios1:"Abre esta página en Safari.", ios2:"Toca el botón Compartir (cuadro con flecha ↑).", ios3:"Elige \"Agregar a pantalla de inicio\".", ios4:"Toca \"Agregar\". ¡Listo! Busca el ícono EM.",
+    iosTitle:"Instalar en iPhone", ios1:"Abre esta página en Safari.", ios2:"Toca el botón Compartir (cuadro con flecha ↑).", ios3:"Elige \"Agregar a pantalla de inicio\".", ios4:"Toca \"Agregar\". ¡Listo! Busca el ícono de {pwa}.",
     andTitle:"Instalar en Android", and1:"Abre esta página en Chrome.", and2:"Toca el menú ⋮ arriba a la derecha.", and3:"Elige \"Instalar app\" o \"Agregar a pantalla principal\".",
     installed:"App instalada ✓",
     lfTitle:"Cuéntanos de tu proyecto", lfSub:"3 preguntas rápidas y te abrimos WhatsApp con tu mensaje listo.",
-    lfWhat:"¿Qué quieres remodelar?", lfWhen:"¿Para cuándo?", lfWhere:"¿Dónde?", lfDetails:"Detalles (opcional)", lfDetailsPh:"Ej. Cambiar cerámica del baño, unos 6 m²", lfName:"Tu nombre (opcional)", lfPhone:"Tu teléfono (opcional)",
-    o_cocina:"Cocina", o_bano:"Baño", o_pisos:"Pisos / cerámica", o_techo:"Techo", o_pintura:"Pintura", o_paredes:"Paredes / muros", o_ampliacion:"Ampliación", o_otro:"Otro",
+    lfWhat:"¿Qué necesitas?", lfWhen:"¿Para cuándo?", lfWhere:"¿Dónde?", lfDetails:"Detalles (opcional)", lfDetailsPh:"Cuéntanos más detalles", lfName:"Tu nombre (opcional)", lfPhone:"Tu teléfono (opcional)",
     w_asap:"Lo antes posible", w_mes:"Este mes", w_1a3:"En 1 a 3 meses", w_cotiza:"Solo estoy cotizando",
-    lfDepto:"Departamento", lfMuni:"Municipio / colonia", lfSend:"Enviar por WhatsApp", lfNeed:"Elige qué remodelar, cuándo y el departamento.",
-    mHello:"¡Hola Emerson! Quiero una cotización.", mSaw:"Vi el trabajo", mWhat:"Remodelar", mWhen:"Para cuándo", mWhere:"Dónde", mDetails:"Detalles", mName:"Nombre"
+    lfDepto:"Región", lfMuni:"Ciudad / zona", lfSend:"Enviar por WhatsApp", lfNeed:"Elige qué necesitas y para cuándo (y la zona, si se pide).",
+    mHello:"¡Hola {n}! Quiero una cotización.", mSaw:"Vi el trabajo", mWhat:"Servicio", mWhen:"Para cuándo", mWhere:"Dónde", mDetails:"Detalles", mName:"Nombre"
   },
   en: {
-    tagline:"Home Remodeling · El Salvador", admin:"My panel",
-    heroTitle:"We remodel your home — quality work, on time.",
-    heroSub:"Kitchens, bathrooms, floors, roofs, painting and finishes. Quality work across El Salvador.",
-    s1:"Kitchens", s2:"Bathrooms", s3:"Floors & tile", s4:"Roofing", s5:"Painting", s6:"Finishes",
+    tagline:"", admin:"My panel",
+    heroTitle:"Welcome. Tell us what you need.",
+    heroSub:"Message us on WhatsApp and we will get back to you soon.",
     waCta:"Get a quote on WhatsApp", ourWork:"Our work", noShared:"Finished jobs will appear here soon.",
     before:"Before", after:"After", likeThis:"Want a job like this?", likeThisSub:"Message us for a free, no-obligation quote.",
-    waMsgGeneral:"Hi Emerson! I'd like a quote for some work at my home.",
-    waMsgJob:"Hi Emerson! I saw the job \"{t}\" and would like a quote for something similar.",
+    waMsgGeneral:"Hi {n}! I'd like a quote.",
+    waMsgJob:"Hi {n}! I saw the job \"{t}\" and would like a quote for something similar.",
     back:"← Back", notFound:"This job isn't available.", loading:"Loading…",
     login:"Sign in to panel", codePh:"CODE", enter:"Enter", badCode:"Wrong code", logout:"Sign out",
     jobs:"Jobs", newJob:"+ New job", search:"Search job or client…", all:"All",
     pendiente:"Pending", en_progreso:"In progress", terminado:"Done", cobrado:"Paid",
     stJobs:"Jobs", stCharged:"Total charged", stMat:"Materials", stProfit:"Profit", stHours:"Hours",
     noJobs:"No jobs yet. Tap \"+ New job\" to start.",
-    details:"Details", title:"Job", titlePh:"e.g. Fix sheet-metal roof", client:"Client", phone:"Client phone",
-    location:"Location", locationPh:"e.g. Santa Tecla, La Libertad", status:"Status", notes:"Notes",
-    money:"Price & time", price:"Price charged ($)", start:"Start", end:"End", hours:"Hours worked",
-    materials:"Materials", matName:"Material", qty:"Qty", cost:"Cost $", addMat:"+ Add material", matTotal:"Materials total",
-    profit:"Profit", perHour:"$/hour", days:"Days",
+    details:"Details", title:"Job", titlePh:"e.g. Job name", client:"Client", phone:"Client phone",
+    location:"Location", locationPh:"e.g. City or neighborhood", status:"Status", notes:"Notes",
+    money:"Price & time", price:"Price charged ({cur})", start:"Start", end:"End", hours:"Hours worked",
+    materials:"Materials", matName:"Material", qty:"Qty", cost:"Cost {cur}", addMat:"+ Add material", matTotal:"Materials total",
+    profit:"Profit", perHour:"{cur}/hour", days:"Days",
     photos:"Photos", beforePh:"Before photos", afterPh:"After photos", addPhoto:"+ Photo",
     publish:"Publish", shareToggle:"Show this job on the public page", caption:"Text for customers",
     captionPh:"e.g. Replaced 20 roof sheets and sealed leaks. Ready before the rains!",
@@ -261,17 +280,16 @@ const I18N = {
     shareText:"✅ Job done: {t}\n{c}\n\nNeed something like this? Message us on WhatsApp 👉 {wa}\nSee the before & after: {u}",
     shareWa:"Send on WhatsApp", shareNative:"Share (Facebook, Instagram…)", copy:"Copy text & link", copied:"Copied ✓", close:"Close",
     needTitle:"Enter the job name", saveErr:"Couldn't save. Check your connection.",
-    footer:"Made in El Salvador 🇸🇻",
+    footer:"",
     install:"Install app", installTitle:"Install the panel on your phone", installSub:"Open it like an app from your home screen.",
-    iosTitle:"Install on iPhone", ios1:"Open this page in Safari.", ios2:"Tap the Share button (square with ↑ arrow).", ios3:"Choose \"Add to Home Screen\".", ios4:"Tap \"Add\". Done! Look for the EM icon.",
+    iosTitle:"Install on iPhone", ios1:"Open this page in Safari.", ios2:"Tap the Share button (square with ↑ arrow).", ios3:"Choose \"Add to Home Screen\".", ios4:"Tap \"Add\". Done! Look for the {pwa} icon.",
     andTitle:"Install on Android", and1:"Open this page in Chrome.", and2:"Tap the ⋮ menu at the top right.", and3:"Choose \"Install app\" or \"Add to Home screen\".",
     installed:"App installed ✓",
     lfTitle:"Tell us about your project", lfSub:"3 quick questions, then WhatsApp opens with your message ready.",
-    lfWhat:"What do you want to remodel?", lfWhen:"When?", lfWhere:"Where?", lfDetails:"Details (optional)", lfDetailsPh:"e.g. Replace bathroom tile, about 6 m²", lfName:"Your name (optional)", lfPhone:"Your phone (optional)",
-    o_cocina:"Kitchen", o_bano:"Bathroom", o_pisos:"Floors / tile", o_techo:"Roof", o_pintura:"Painting", o_paredes:"Walls", o_ampliacion:"Addition", o_otro:"Other",
+    lfWhat:"What do you need?", lfWhen:"When?", lfWhere:"Where?", lfDetails:"Details (optional)", lfDetailsPh:"Tell us more details", lfName:"Your name (optional)", lfPhone:"Your phone (optional)",
     w_asap:"As soon as possible", w_mes:"This month", w_1a3:"In 1–3 months", w_cotiza:"Just getting quotes",
-    lfDepto:"Department", lfMuni:"Town / neighborhood", lfSend:"Send on WhatsApp", lfNeed:"Choose what to remodel, when, and the department.",
-    mHello:"Hi Emerson! I'd like a quote.", mSaw:"I saw the job", mWhat:"Remodel", mWhen:"When", mWhere:"Where", mDetails:"Details", mName:"Name"
+    lfDepto:"Region", lfMuni:"City / area", lfSend:"Send on WhatsApp", lfNeed:"Choose what you need and when (and the area, if asked).",
+    mHello:"Hi {n}! I'd like a quote.", mSaw:"I saw the job", mWhat:"Service", mWhen:"When", mWhere:"Where", mDetails:"Details", mName:"Name"
   }
 };
 
@@ -281,13 +299,21 @@ const store = {
   del(k){try{localStorage.removeItem(k)}catch(e){}}
 };
 let lang = store.get("em_lang") || ((navigator.language||"es").startsWith("en") ? "en" : "es");
-let code = store.get("em_code") || "";
+const CODE_KEY = "bz_code_" + SLUG;
+let code = store.get(CODE_KEY) || (SLUG === "emerson" ? store.get("em_code") : "") || "";
+const clearCode = () => { store.del(CODE_KEY); if (SLUG === "emerson") store.del("em_code"); code = ""; };
 let jobs = [];
 let filter = {q:"", st:""};
-const t = k => (I18N[lang][k] ?? k);
+const t = k => {
+  let s = I18N[lang][k] ?? k;
+  if (BIZ && s.indexOf("{") > -1) { const S = brandSubs(); s = s.replace(/\{(n|cur|tax|pct|pwa)\}/g, (m,x) => S[x]); }
+  return s;
+};
+const footerTxt = () => [CFG.name, t("footer")].filter(Boolean).join(" · ");
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = n => "$" + (Number(n)||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const money = n => (BIZ && BIZ.profile.currency || "$") + (Number(n)||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const orpc = (fn, args={}) => rpc("bz_"+fn, {p_slug:SLUG, p_code:code, ...args});
 const waLink = msg => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`;
 const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 
@@ -322,20 +348,20 @@ document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
 async function viewHome(){
   $("#app").innerHTML = `
   <div class="hero"><div class="wrap">
-    <img src="logo-horizontal-white.svg" alt="Emerson Mendoza" style="width:100%;max-width:440px;display:block;margin:0 0 22px">
-    <h1>${t("heroTitle")}</h1><p>${t("heroSub")}</p>
-    <div class="chips">${["s1","s2","s3","s4","s5","s6"].map(k=>`<span class="chip">${t(k)}</span>`).join("")}</div>
+    ${heroLogo()}
+    <h1>${esc(t("heroTitle"))}</h1><p>${esc(t("heroSub"))}</p>
+    <div class="chips">${svcList().map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
     <a class="btn wa wa-cta" href="${waLink(t("waMsgGeneral"))}" target="_blank" rel="noopener">${WA_ICON}${t("waCta")}</a>
   </div></div>
   <section><div class="wrap"><h2>${t("ourWork")}</h2><div id="pub" class="spin">${t("loading")}</div></div></section>
   <footer>${CFG.name} · ${CFG.phoneLabel}<br>${t("footer")}</footer>
   <a class="btn wa fab wa-cta" href="${waLink(t("waMsgGeneral"))}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a>`;
   try{
-    const list = await rpc("em_public_jobs");
+    const list = await rpc("bz_public_jobs",{p_slug:SLUG});
     const el = $("#pub"); el.className = "";
     el.innerHTML = list.length ? `<div class="grid">${list.map(j=>`
       <a class="card pcard" href="#/trabajo/${j.id}">
-        <div class="ph" style="background-image:url('${j.cover||"logo.svg"}')"></div>
+        <div class="ph" style="background-image:url('${j.cover||CFG.icon}')"></div>
         <div class="tx"><b>${esc(j.title)}</b><small>${esc(j.location||"")}</small></div>
       </a>`).join("")}</div>` : `<div class="empty">${t("noShared")}</div>`;
   }catch(e){ $("#pub").innerHTML = `<div class="empty">${t("noShared")}</div>`; }
@@ -343,7 +369,7 @@ async function viewHome(){
 
 async function viewPublicJob(id){
   $("#app").innerHTML = `<div class="wrap"><div class="spin">${t("loading")}</div></div>`;
-  let j=null; try{ j = await rpc("em_public_job",{p_id:id}); }catch(e){}
+  let j=null; try{ j = await rpc("bz_public_job",{p_slug:SLUG,p_id:id}); }catch(e){}
   if(!j){ $("#app").innerHTML = `<div class="wrap"><a class="back" href="#/">${t("back")}</a><div class="empty">${t("notFound")}</div></div>`; return; }
   const b = j.before_photos||[], a = j.after_photos||[];
   $("#app").innerHTML = `<div class="wrap">
@@ -351,8 +377,8 @@ async function viewPublicJob(id){
     <h2 style="margin-bottom:4px">${esc(j.title)}</h2>
     <div style="color:var(--muted);margin-bottom:14px">${esc(j.location||"")}</div>
     <div class="ba">
-      <figure><img id="bImg" src="${b[0]||"logo.svg"}" alt=""><span class="tag">${t("before")}</span></figure>
-      <figure><img id="aImg" src="${a[0]||"logo.svg"}" alt=""><span class="tag after">${t("after")}</span></figure>
+      <figure><img id="bImg" src="${b[0]||CFG.icon}" alt=""><span class="tag">${t("before")}</span></figure>
+      <figure><img id="aImg" src="${a[0]||CFG.icon}" alt=""><span class="tag after">${t("after")}</span></figure>
     </div>
     ${b.length>1?`<div class="thumbs">${b.map(s=>`<img src="${s}" onclick="bImg.src=this.src">`).join("")}</div>`:""}
     ${a.length>1?`<div class="thumbs">${a.map(s=>`<img src="${s}" onclick="aImg.src=this.src">`).join("")}</div>`:""}
@@ -360,7 +386,7 @@ async function viewPublicJob(id){
     <div class="cta"><h3>${t("likeThis")}</h3><p>${t("likeThisSub")}</p>
       <a class="btn wa wa-cta" data-job="${esc(j.title)}" href="${waLink(t("waMsgJob").replace("{t}",j.title))}" target="_blank" rel="noopener">${WA_ICON}${t("waCta")}</a>
       <div style="margin-top:8px;color:var(--muted)">${CFG.phoneLabel}</div></div>
-  </div><footer>${CFG.name} · ${t("footer")}</footer>`;
+  </div><footer>${footerTxt()}</footer>`;
 }
 
 /* ---------- ADMIN ---------- */
@@ -369,13 +395,13 @@ let editing = null;
 function viewLogin(msg=""){
   $("#app").innerHTML = `<div class="wrap"><div class="login">
     ${installBanner()}
-    <img src="logo.svg" alt=""><h2>${t("login")}</h2>
+    <img src="${esc(CFG.icon)}" alt=""><h2>${t("login")}</h2>
     <input id="code" placeholder="${t("codePh")}" autocomplete="off" autocapitalize="characters">
     <div class="err">${msg}</div>
     <button class="btn pri" style="width:100%" id="go">${t("enter")}</button></div></div>`;
   const go = async () => {
     const c = $("#code").value.trim().toUpperCase(); if(!c) return;
-    try{ if(await rpc("em_check",{p_code:c})){ code=c; store.set("em_code",c); route(); } else viewLogin(t("badCode")); }
+    try{ if(await rpc("bz_check",{p_slug:SLUG,p_code:c})){ code=c; store.set(CODE_KEY,c); route(); } else viewLogin(t("badCode")); }
     catch(e){ viewLogin(t("saveErr")); }
   };
   bindInstall();
@@ -385,12 +411,12 @@ function viewLogin(msg=""){
 
 const matTotal = j => (j.materials||[]).reduce((s,m)=>s+(Number(m.cost)||0),0);
 
-async function loadJobs(){ jobs = await rpc("em_list_jobs",{p_code:code}) || []; }
+async function loadJobs(){ jobs = await orpc("list_jobs") || []; }
 
 async function viewAdmin(tab="reqs"){
   if(!code) return viewLogin();
   $("#app").innerHTML = `<div class="wrap"><div class="spin">${t("loading")}</div></div>`;
-  try{ await Promise.all([loadJobs(), loadReqs()]); }catch(e){ store.del("em_code"); code=""; return viewLogin(t("badCode")); }
+  try{ await Promise.all([loadJobs(), loadReqs()]); }catch(e){ clearCode(); return viewLogin(t("badCode")); }
   tab === "jobs" ? renderAdmin() : renderReqs();
 }
 
@@ -412,9 +438,9 @@ function renderAdmin(){
     <div class="toolbar"><input id="q" placeholder="${t("search")}" value="${esc(filter.q)}">
       <select id="st"><option value="">${t("all")}</option>${["pendiente","en_progreso","terminado","cobrado"].map(s=>`<option value="${s}" ${filter.st===s?"selected":""}>${t(s)}</option>`).join("")}</select></div>
     <div class="card" id="list"></div>
-  </div><footer>${CFG.name} · ${t("footer")}</footer>`;
+  </div><footer>${footerTxt()}</footer>`;
   bindInstall();
-  $("#out").onclick = ()=>{ store.del("em_code"); code=""; location.hash="#/"; };
+  $("#out").onclick = ()=>{ clearCode(); location.hash="#/"; };
   $("#new").onclick = ()=>{ editing = blankJob(); location.hash="#/admin/job"; };
   $("#q").oninput = e => { filter.q=e.target.value; drawList(); };
   $("#st").onchange = e => { filter.st=e.target.value; drawList(); };
@@ -425,7 +451,7 @@ function drawList(){
   const q = filter.q.toLowerCase();
   const list = jobs.filter(j => (!filter.st || j.status===filter.st) && (!q || (j.title+" "+(j.client||"")+" "+(j.location||"")).toLowerCase().includes(q)));
   $("#list").innerHTML = list.length ? list.map(j=>{
-    const cover = (j.after_photos||[])[0] || (j.before_photos||[])[0] || "logo.svg";
+    const cover = (j.after_photos||[])[0] || (j.before_photos||[])[0] || CFG.icon;
     return `<div class="job" data-id="${j.id}"><div class="ph" style="background-image:url('${cover}')"></div>
       <div class="mid"><b>${esc(j.title)}</b><small>${esc(j.client||"")}${j.location?" · "+esc(j.location):""}</small><br>
       <span class="pill st-${j.status}">${t(j.status)}</span> ${j.shared?'<span class="pill" style="background:#DFF6E8;color:#14803F">🌐</span>':""}</div>
@@ -494,7 +520,7 @@ function viewJobForm(){
   $("#share").onclick = openShare;
   if($("#del")) $("#del").onclick = async () => {
     if(!confirm(t("confirmDel"))) return;
-    try{ await rpc("em_delete_job",{p_code:code,p_id:editing.id}); editing=null; location.hash="#/admin/trabajos"; }catch(e){ toast(t("saveErr")); }
+    try{ await orpc("delete_job",{p_id:editing.id}); editing=null; location.hash="#/admin/trabajos"; }catch(e){ toast(t("saveErr")); }
   };
 }
 
@@ -556,13 +582,13 @@ async function save(){
   if(!editing.title.trim()){ toast(t("needTitle")); return false; }
   const btn = $("#save"); btn.disabled = true;
   try{
-    const id = await rpc("em_save_job",{p_code:code,p_job:editing});
+    const id = await orpc("save_job",{p_job:editing});
     editing.id = id; toast(t("saved"));
     await loadJobs(); viewJobForm(); return true;
   }catch(e){ toast(t("saveErr")); btn.disabled=false; return false; }
 }
 
-function publicUrl(id){ return location.origin + location.pathname + "#/trabajo/" + id; }
+function publicUrl(id){ return location.origin + location.pathname + location.search + "#/trabajo/" + id; }
 
 async function openShare(){
   const f = readForm();
@@ -590,8 +616,12 @@ async function openShare(){
 }
 
 /* ---------- LEAD FORM before WhatsApp ---------- */
-const DEPTOS = ["Ahuachapán","Cabañas","Chalatenango","Cuscatlán","La Libertad","La Paz","La Unión","Morazán","San Miguel","San Salvador","San Vicente","Santa Ana","Sonsonate","Usulután","Fuera de El Salvador / Outside El Salvador"];
-const WHAT = ["cocina","bano","pisos","techo","pintura","paredes","ampliacion","otro"];
+const regions = () => (BIZ && BIZ.profile.regions) || [];
+const WHAT = () => ((BIZ && BIZ.profile.options) || []).map(o => o[lang] || o.es || o.en);
+const svcList = () => ((BIZ && BIZ.profile.services) || []).map(o => o[lang] || o.es || o.en).filter(Boolean);
+const heroLogo = () => CFG.logoDark ? `<img src="${esc(CFG.logoDark)}" alt="${esc(CFG.name)}" style="width:100%;max-width:440px;display:block;margin:0 0 22px">`
+  : CFG.logo ? `<div class="logoplate"><img src="${esc(CFG.logo)}" alt="${esc(CFG.name)}"></div>`
+  : `<div class="wordmark">${esc(CFG.name)}</div>`;
 const WHEN = ["asap","mes","1a3","cotiza"];
 document.addEventListener("click", e => {
   const a = e.target.closest(".wa-cta"); if (!a) return;
@@ -600,14 +630,14 @@ document.addEventListener("click", e => {
 function openLead(jobTitle){
   const m = document.createElement("div"); m.className = "modal lead";
   m.innerHTML = `<div class="sheet"><h3>${t("lfTitle")}</h3><p class="sub">${t("lfSub")}</p>
-    <div class="q">1. ${t("lfWhat")}</div><div class="opts" id="lfWhat">${WHAT.map(k=>`<button type="button" data-v="${k}">${t("o_"+k)}</button>`).join("")}</div>
+    <div class="q">1. ${t("lfWhat")}</div><div class="opts" id="lfWhat">${WHAT().map((k,i)=>`<button type="button" data-i="${i}">${esc(k)}</button>`).join("")}</div>
     <div class="q">2. ${t("lfWhen")}</div><div class="opts" id="lfWhen">${WHEN.map(k=>`<button type="button" data-v="${k}">${t("w_"+k)}</button>`).join("")}</div>
     <div class="q">3. ${t("lfWhere")}</div>
-    <div class="two"><select id="lfDepto"><option value="">${t("lfDepto")}…</option>${DEPTOS.map(d=>`<option>${d}</option>`).join("")}</select>
-      <input id="lfMuni" placeholder="${t("lfMuni")}"></div>
+    <div class="two">${regions().length ? `<select id="lfDepto"><option value="">${esc(t("lfDepto"))}…</option>${regions().map(d=>`<option>${esc(d)}</option>`).join("")}</select>` : `<input id="lfDepto" placeholder="${esc(t("lfDepto"))}">`}
+      <input id="lfMuni" placeholder="${esc(t("lfMuni"))}"></div>
     <div class="q">${t("lfDetails")}</div><textarea id="lfDet" placeholder="${t("lfDetailsPh")}"></textarea>
     <div class="two"><div><div class="q">${t("lfName")}</div><input id="lfName" autocomplete="name"></div>
-      <div><div class="q">${t("lfPhone")}</div><input id="lfPhone" type="tel" autocomplete="tel" placeholder="7000 0000"></div></div>
+      <div><div class="q">${t("lfPhone")}</div><input id="lfPhone" type="tel" autocomplete="tel" placeholder="${esc(CFG.wa ? CFG.wa.slice(-8,-4)+" "+CFG.wa.slice(-4) : "")}"></div></div>
     <div class="err" id="lfErr"></div>
     <div class="sharebtns"><button type="button" class="btn wa" id="lfSend">${WA_ICON}${t("lfSend")}</button>
       <button type="button" class="btn ghost" id="lfX">${t("close")}</button></div></div>`;
@@ -619,18 +649,19 @@ function openLead(jobTitle){
   const close = () => m.remove();
   m.querySelector("#lfX").onclick = close; m.onclick = e => { if (e.target === m) close(); };
   m.querySelector("#lfSend").onclick = () => {
-    const what = [...m.querySelectorAll("#lfWhat .on")].map(b => t("o_"+b.dataset.v));
+    const what = [...m.querySelectorAll("#lfWhat .on")].map(b => b.textContent);
     const when = m.querySelector("#lfWhen .on");
     const depto = m.querySelector("#lfDepto").value, muni = m.querySelector("#lfMuni").value.trim();
     const det = m.querySelector("#lfDet").value.trim(), name = m.querySelector("#lfName").value.trim();
-    if (!what.length || !when || !depto) { m.querySelector("#lfErr").textContent = t("lfNeed"); return; }
+    if (!what.length || !when || (regions().length && !depto)) { m.querySelector("#lfErr").textContent = t("lfNeed"); return; }
     const lines = [t("mHello")];
     if (jobTitle) lines.push(`${t("mSaw")}: "${jobTitle}"`);
-    lines.push("", `🔨 ${t("mWhat")}: ${what.join(", ")}`, `📅 ${t("mWhen")}: ${t("w_"+when.dataset.v)}`, `📍 ${t("mWhere")}: ${muni ? muni + ", " : ""}${depto}`);
+    lines.push("", `🔨 ${t("mWhat")}: ${what.join(", ")}`, `📅 ${t("mWhen")}: ${t("w_"+when.dataset.v)}`);
+    if (muni || depto) lines.push(`📍 ${t("mWhere")}: ${[muni, depto].filter(Boolean).join(", ")}`);
     if (det) lines.push(`📝 ${t("mDetails")}: ${det}`);
     if (name) lines.push(`🙋 ${t("mName")}: ${name}`);
     const phone = m.querySelector("#lfPhone").value.trim();
-    rpc("em_submit_request", {p:{name, phone, what:what.join(", "), when_text:t("w_"+when.dataset.v), depto, muni, details:det, job_ref:jobTitle, lang}}, true).catch(()=>{});
+    rpc("bz_submit_request", {p_slug:SLUG, p:{name, phone, what:what.join(", "), when_text:t("w_"+when.dataset.v), depto, muni, details:det, job_ref:jobTitle, lang}}, true).catch(()=>{});
     close();
     location.href = waLink(lines.join("\n"));
   };
@@ -644,7 +675,7 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); instal
 window.addEventListener("appinstalled", () => { installEvt = null; toast(t("installed")); document.querySelectorAll(".install").forEach(x => x.remove()); });
 function installBanner(){
   if (isStandalone()) return "";
-  return `<div class="install"><img src="icon-192.png" alt=""><div><b>${t("installTitle")}</b>${t("installSub")}</div>
+  return `<div class="install"><img src="${esc(CFG.icon)}" alt=""><div><b>${t("installTitle")}</b>${t("installSub")}</div>
     <button type="button" class="btn org sm" data-install>📲 ${t("install")}</button></div>`;
 }
 function bindInstall(){ document.querySelectorAll("[data-install]").forEach(b => b.onclick = doInstall); }
@@ -667,6 +698,9 @@ function route(){
   applyChrome(); window.scrollTo(0,0);
   const h = location.hash || "#/";
   let mm;
+  if(!SLUG || h === "#/start") return viewStart();
+  if(!BIZ) return boot();
+  if(h === "#/admin/negocio") { editing = null; return viewBusiness(); }
   if((mm = h.match(/^#\/trabajo\/([0-9a-f-]{36})/))) return viewPublicJob(mm[1]);
   if(h === "#/admin/job") return viewJobForm();
   if(h === "#/admin/solicitud") return viewReq();
@@ -676,8 +710,8 @@ function route(){
   return viewHome();
 }
 window.addEventListener("hashchange", route);
-window.addEventListener("DOMContentLoaded", route);
 </script>
 <script src="pipeline.js"></script>
+<script src="business.js"></script>
 </body>
 </html>
