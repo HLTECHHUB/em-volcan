@@ -20,7 +20,14 @@ Object.assign(I18N.es, {
   doneLinks:"Tus enlaces", linkPublic:"Página pública (para tus clientes)", linkPanel:"Panel privado (solo tú)", openPanel:"Entrar a mi panel", copy:"Copiar", copied:"Copiado ✓",
   settingsTitle:"Mi negocio", settingsSaved:"Perfil guardado ✓", rotate:"Cambiar código de acceso", rotateDone:"Tu nuevo código (guárdalo ahora):", confirmRotate:"¿Generar un nuevo código? El anterior dejará de funcionar.",
   yourLinks:"Tus enlaces", notFoundBiz:"No encontramos este negocio.", makeYours:"¿Quieres tu propia página y panel?",
-  presetOther:"Otro negocio de servicios"
+  presetOther:"Otro negocio de servicios",
+  ph1:"Tu negocio", ph2:"Tu página", ph3:"Lanzar", phaseOf:"Fase {a} de 3", stepOf:"Paso {a} de {b}",
+  st_basics:"Datos básicos", st_look:"Tu marca", st_page:"Tu página pública", st_form:"Formulario de cotización", st_review:"Revisar y crear",
+  stSub_basics:"Lo esencial para empezar. Todo se puede cambiar después.", stSub_look:"Logo y colores. Verás cómo queda al instante.", stSub_page:"Lo que verán tus clientes al abrir tu enlace.",
+  stSub_form:"Las preguntas que responde un cliente antes de escribirte por WhatsApp.", stSub_review:"Elige la dirección de tu página y crea todo.",
+  next:"Siguiente", back:"Atrás", fMain:"Idioma principal de tus clientes", fMainHint:"Escribes en este idioma; la otra versión se prepara con la plantilla.",
+  areasOpt:"Zonas o departamentos (opcional)", areasHint:"Si agregas una lista, el cliente la elige. Si la dejas vacía, escribe su zona libremente.",
+  revName:"Negocio", revWa:"WhatsApp", revServices:"Servicios", revOptions:"Opciones del formulario", editLater:"Después podrás cambiar todo (incluidos textos en ambos idiomas) en la pestaña Negocio."
 });
 Object.assign(I18N.en, {
   tabBiz:"Business", start:"Create your page and panel", startSub:"Fill in your business profile to get WhatsApp requests, send PDF proposals and organize your jobs from your phone.",
@@ -39,7 +46,14 @@ Object.assign(I18N.en, {
   doneLinks:"Your links", linkPublic:"Public page (for your clients)", linkPanel:"Private panel (just you)", openPanel:"Open my panel", copy:"Copy", copied:"Copied ✓",
   settingsTitle:"My business", settingsSaved:"Profile saved ✓", rotate:"Change access code", rotateDone:"Your new code (save it now):", confirmRotate:"Generate a new code? The old one will stop working.",
   yourLinks:"Your links", notFoundBiz:"We couldn't find this business.", makeYours:"Want your own page and panel?",
-  presetOther:"Other service business"
+  presetOther:"Other service business",
+  ph1:"Your business", ph2:"Your page", ph3:"Launch", phaseOf:"Phase {a} of 3", stepOf:"Step {a} of {b}",
+  st_basics:"The basics", st_look:"Your brand", st_page:"Your public page", st_form:"Quote form", st_review:"Review & create",
+  stSub_basics:"Just the essentials to start. You can change everything later.", stSub_look:"Logo and colors. You'll see the result right away.", stSub_page:"What clients see when they open your link.",
+  stSub_form:"The questions a client answers before messaging you on WhatsApp.", stSub_review:"Pick your page address and create everything.",
+  next:"Next", back:"Back", fMain:"Main language of your clients", fMainHint:"You write in this language; the other version is prepared from the template.",
+  areasOpt:"Areas or regions (optional)", areasHint:"If you add a list, the client picks from it. If empty, they type their area.",
+  revName:"Business", revWa:"WhatsApp", revServices:"Services", revOptions:"Form options", editLater:"You can change everything later (including texts in both languages) in the Business tab."
 });
 const BASE_I18N = JSON.parse(JSON.stringify(I18N));
 
@@ -199,7 +213,7 @@ function stateForCountry(cc, cur){
   return s;
 }
 function newWizState(){
-  return {name:"", short_name:"", slug:"", slugTouched:false, wa_input:"", color1:"#14284B", color2:"#B8643A", logo_url:"", default_lang:"auto",
+  return {name:"", short_name:"", slug:"", slugTouched:false, wa_input:"", color1:"#14284B", color2:"#B8643A", logo_url:"", default_lang:"auto", main:lang, _ed:{},
     ...stateForCountry("SV"), ...stateFromPreset("home")};
 }
 function stateFromBusiness(b){
@@ -235,46 +249,49 @@ function readWiz(){
   document.querySelectorAll("[data-f]").forEach(el => { wiz[el.dataset.f] = el.value; });
   return wiz;
 }
-function profileForm(mode){
-  const s = wiz, A = (k,lab,extra="") => `<label>${lab}<input data-f="${k}" value="${esc(s[k])}" ${extra}></label>`;
-  const bi = (kEs,kEn,lab,ta=false,rows=3) => `<div class="biling"><div class="bl">${lab}</div><div class="two">
+function profileForm(mode, part){
+  const s = wiz, create = mode === "create", ML = s.main || lang;
+  const A = (k,lab,extra="") => `<label>${lab}<input data-f="${k}" value="${esc(s[k])}" ${extra}></label>`;
+  const bi = (base,lab,ta=false,rows=3) => { const kEs = base+"_es", kEn = base+"_en"; return `<div class="biling"><div class="bl">${lab}</div><div class="two">
       <label><small>${t("colEs")}</small>${ta?`<textarea data-f="${kEs}" rows="${rows}">${esc(s[kEs])}</textarea>`:`<input data-f="${kEs}" value="${esc(s[kEs])}">`}</label>
-      <label><small>${t("colEn")}</small>${ta?`<textarea data-f="${kEn}" rows="${rows}">${esc(s[kEn])}</textarea>`:`<input data-f="${kEn}" value="${esc(s[kEn])}">`}</label></div></div>`;
-  const create = mode === "create";
-  return `
-  <div class="fs"><h3>${t("sec_biz")}</h3>
+      <label><small>${t("colEn")}</small>${ta?`<textarea data-f="${kEn}" rows="${rows}">${esc(s[kEn])}</textarea>`:`<input data-f="${kEn}" value="${esc(s[kEn])}">`}</label></div></div>`; };
+  const one = (base,lab,ta=false,rows=3) => { const k = base+"_"+ML; return `<label style="margin-top:12px">${lab}${ta?`<textarea data-f="${k}" rows="${rows}">${esc(s[k])}</textarea>`:`<input data-f="${k}" value="${esc(s[k])}">`}</label>`; };
+  const F = create ? one : bi;
+  const secBasics = () => `
     ${A("name",t("fName"),'autocomplete="organization"')}
-    <div class="row" style="margin-top:10px">${A("short_name",t("fShort"))}
-      <label>${t("fCountry")}<select data-f="country">${Object.entries(COUNTRIES).map(([k,v])=>`<option value="${k}" ${s.country===k?"selected":""}>${v[lang==="en"?1:0]}</option>`).join("")}</select></label></div>
-    <div class="hint">${t("fShortHint")}</div>
-    <label style="margin-top:10px">${t("fWa")}<input data-f="wa_input" type="tel" inputmode="tel" value="${esc(s.wa_input)}" placeholder="${s.calling_code?"+"+s.calling_code+" 7000 0000":"+1 555 000 0000"}"></label>
+    <div style="margin-top:12px">${A("short_name",t("fShort"))}</div><div class="hint">${t("fShortHint")}</div>
+    <div class="row" style="margin-top:12px"><label>${t("fCountry")}<select data-f="country">${Object.entries(COUNTRIES).map(([k,v])=>`<option value="${k}" ${s.country===k?"selected":""}>${v[lang==="en"?1:0]}</option>`).join("")}</select></label>
+      <label>${t("fWa")}<input data-f="wa_input" type="tel" inputmode="tel" value="${esc(s.wa_input)}" placeholder="${s.calling_code?"+"+s.calling_code+" 7000 0000":"+1 555 000 0000"}"></label></div>
     <div class="hint">${t("fWaHint")}</div>
-    ${create?`<label style="margin-top:10px">${t("fPreset")}<select data-f="preset" id="presetSel">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}" ${s.preset===k?"selected":""}>${v.label[lang]}</option>`).join("")}</select></label>
-      <label style="margin-top:10px">${t("fSlug")}<div class="slugrow"><span>${esc(location.host+location.pathname)}?b=</span><input data-f="slug" id="slugIn" value="${esc(s.slug)}" autocapitalize="none" autocomplete="off"></div></label><div class="hint">${t("fSlugHint")}</div>`:""}
-  </div>
-  <div class="fs"><h3>${t("sec_brand")}</h3>
+    ${create?`<label style="margin-top:12px">${t("fPreset")}<select data-f="preset" id="presetSel">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}" ${s.preset===k?"selected":""}>${v.label[lang]}</option>`).join("")}</select></label>
+      <label style="margin-top:12px">${t("fMain")}<select data-f="main"><option value="es" ${ML==="es"?"selected":""}>${t("langEs")}</option><option value="en" ${ML==="en"?"selected":""}>${t("langEn")}</option></select></label><div class="hint">${t("fMainHint")}</div>`:""}`;
+  const secBrand = () => `
     <div class="pv" id="pv"></div><div class="hint" style="margin:-4px 0 10px">${t("prevHint")}</div>
     <div class="row"><label>${t("fColor1")}<input data-f="color1" type="color" value="${esc(s.color1)}"></label><label>${t("fColor2")}<input data-f="color2" type="color" value="${esc(s.color2)}"></label></div>
-    <label style="margin-top:10px">${t("fLogo")}<input type="file" id="logoIn" accept="image/*"></label><div class="hint">${t("fLogoHint")}</div>
-    ${s.logo_url?`<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><img src="${esc(safeImg(s.logo_url))}" alt="" style="height:44px;max-width:180px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px"><button type="button" class="btn ghost sm" id="logoRm">${t("fLogoRemove")}</button></div>`:""}
-  </div>
-  <div class="fs"><h3>${t("sec_page")}</h3>
-    ${bi("tag_es","tag_en",t("fTag"))}${bi("ht_es","ht_en",t("fHeroT"))}${bi("hs_es","hs_en",t("fHeroS"),true,2)}${bi("svc_es","svc_en",t("fServices"),true,5)}
-  </div>
-  <div class="fs"><h3>${t("sec_form")}</h3>
-    ${bi("what_es","what_en",t("fWhatQ"))}${bi("opt_es","opt_en",t("fOptions"),true,6)}${bi("dph_es","dph_en",t("fDetailsPh"))}
-    <label style="margin-top:6px">${t("fRegions")}<textarea data-f="regions" rows="4">${esc(s.regions)}</textarea></label>
-    ${bi("region_es","region_en",t("fRegionLbl"))}${bi("place_es","place_en",t("fPlaceLbl"))}
-  </div>
-  <div class="fs"><h3>${t("sec_prop")}</h3>
-    ${bi("biz_es","biz_en",t("fBizType"))}
+    <label style="margin-top:12px">${t("fLogo")}<input type="file" id="logoIn" accept="image/*"></label><div class="hint">${t("fLogoHint")}</div>
+    ${s.logo_url?`<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><img src="${esc(safeImg(s.logo_url))}" alt="" style="height:44px;max-width:180px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px"><button type="button" class="btn ghost sm" id="logoRm">${t("fLogoRemove")}</button></div>`:""}`;
+  const secPage = () => `${F("tag",t("fTag"))}${F("ht",t("fHeroT"))}${F("hs",t("fHeroS"),true,2)}${F("svc",t("fServices"),true,5)}`;
+  const secForm = () => `${F("what",t("fWhatQ"))}${F("opt",t("fOptions"),true,6)}${create?"":F("dph",t("fDetailsPh"))}
+    ${create?`<details class="adv"><summary>${t("areasOpt")}</summary><textarea data-f="regions" rows="4">${esc(s.regions)}</textarea><div class="hint">${t("areasHint")}</div></details>`
+      :`<label style="margin-top:10px">${t("fRegions")}<textarea data-f="regions" rows="4">${esc(s.regions)}</textarea></label>${bi("region",t("fRegionLbl"))}${bi("place",t("fPlaceLbl"))}`}`;
+  const secProp = () => `${bi("biz",t("fBizType"))}
     <div class="row">${A("currency",t("fCurrency"),'maxlength="4"')}${A("tax_pct",t("fTaxPct"),'type="number" step="0.01" inputmode="decimal"')}</div>
-    ${bi("tax_es","tax_en",t("fTaxName"))}${bi("w_es","w_en",t("fWarranty"),true,2)}${bi("i_es","i_en",t("fIncl"),true,3)}${bi("x_es","x_en",t("fExcl"),true,3)}${bi("n_es","n_en",t("fNotes"),true,3)}
-    ${bi("tph_es","tph_en","Placeholder: "+t("title"))}
-  </div>
-  <div class="fs"><h3>${t("sec_lang")}</h3>
-    <label>${t("fLangDef")}<select data-f="default_lang"><option value="auto" ${s.default_lang==="auto"?"selected":""}>${t("langAuto")}</option><option value="es" ${s.default_lang==="es"?"selected":""}>${t("langEs")}</option><option value="en" ${s.default_lang==="en"?"selected":""}>${t("langEn")}</option></select></label>
-  </div>`;
+    ${bi("tax",t("fTaxName"))}${bi("w",t("fWarranty"),true,2)}${bi("i",t("fIncl"),true,3)}${bi("x",t("fExcl"),true,3)}${bi("n",t("fNotes"),true,3)}${bi("tph","Placeholder: "+t("title"))}`;
+  const secLang = () => `<label>${t("fLangDef")}<select data-f="default_lang"><option value="auto" ${s.default_lang==="auto"?"selected":""}>${t("langAuto")}</option><option value="es" ${s.default_lang==="es"?"selected":""}>${t("langEs")}</option><option value="en" ${s.default_lang==="en"?"selected":""}>${t("langEn")}</option></select></label>`;
+  const secReview = () => { const svc = lines(s["svc_"+ML]), opt = lines(s["opt_"+ML]); const url = location.host+location.pathname+"?b=";
+    return `<div class="review">
+      <div class="pv" id="pv"></div>
+      <dl><dt>${t("revName")}</dt><dd>${esc(s.name)}</dd><dt>${t("revWa")}</dt><dd>${esc(fmtPhone((s.calling_code && digits(s.wa_input).length===Number(s.local_digits) ? s.calling_code : "")+digits(s.wa_input), s.calling_code))}</dd>
+      <dt>${t("revServices")}</dt><dd>${svc.map(esc).join(", ")||"—"}</dd><dt>${t("revOptions")}</dt><dd>${opt.map(esc).join(", ")||"—"}</dd></dl></div>
+      <label style="margin-top:12px">${t("fSlug")}<div class="slugrow"><span>${esc(url)}</span><input data-f="slug" id="slugIn" value="${esc(s.slug)}" autocapitalize="none" autocomplete="off"></div></label><div class="hint">${t("fSlugHint")}</div>
+      <div class="hint" style="margin-top:12px">${t("editLater")}</div>`; };
+  const box = (title, inner) => `<div class="fs"><h3>${title}</h3>${inner}</div>`;
+  if (part === "basics") return secBasics();
+  if (part === "look") return secBrand();
+  if (part === "page") return secPage();
+  if (part === "form") return secForm();
+  if (part === "review") return secReview();
+  return box(t("sec_biz"), secBasics()) + box(t("sec_brand"), secBrand()) + box(t("sec_page"), secPage()) + box(t("sec_form"), secForm()) + box(t("sec_prop"), secProp()) + box(t("sec_lang"), secLang());
 }
 function bindProfileForm(mode){
   const pv = () => { readWiz(); const c1 = ensureDark(wiz.color1), el = $("#pv"); if (!el) return;
@@ -286,18 +303,19 @@ function bindProfileForm(mode){
     if (mode==="create" && e.target.dataset.f==="name" && !wiz.slugTouched) { wiz.slug = slugify(wiz.name); const si = $("#slugIn"); if (si) si.value = wiz.slug; }
     if (e.target.dataset.f==="slug") { wiz.slugTouched = true; wiz.slug = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,""); if (wiz.slug !== e.target.value) e.target.value = wiz.slug; }
     if (e.target.dataset.f==="color1" || e.target.dataset.f==="color2" || e.target.dataset.f==="name") wiz._iconStale = true;
+    const mm = /^([a-z]+)_(es|en)$/.exec(e.target.dataset.f||""); if (mm && wiz._ed) wiz._ed[mm[1]] = true;
     pv();
   });
   form.addEventListener("change", e => {
     readWiz();
     if (e.target.dataset.f==="country") { Object.assign(wiz, stateForCountry(wiz.country, wiz)); rerenderForm(mode); }
-    if (e.target.dataset.f==="preset") { Object.assign(wiz, stateFromPreset(wiz.preset)); rerenderForm(mode); }
+    if (e.target.dataset.f==="preset") { Object.assign(wiz, stateFromPreset(wiz.preset)); wiz._ed = {}; rerenderForm(mode); }
   });
   const li = $("#logoIn"); if (li) li.onchange = async e => { const f = e.target.files[0]; if (!f) return; readWiz(); try { wiz.logo_url = await logoFromFile(f); wiz._iconStale = true; rerenderForm(mode); } catch(err){ toast(t("saveErr")); } };
   const lr = $("#logoRm"); if (lr) lr.onclick = () => { readWiz(); wiz.logo_url = ""; wiz._iconStale = true; rerenderForm(mode); };
   pv();
 }
-function rerenderForm(mode){ const y = window.scrollY; $("#wizForm").innerHTML = profileForm(mode); bindProfileForm(mode); window.scrollTo(0,y); }
+function rerenderForm(mode){ const y = window.scrollY; $("#wizForm").innerHTML = profileForm(mode, mode==="create" ? WSTEPS[wizStep].id : undefined); bindProfileForm(mode); window.scrollTo(0,y); }
 async function finalizeProfile(){
   readWiz();
   const c1 = ensureDark(wiz.color1);
@@ -308,29 +326,47 @@ async function finalizeProfile(){
   return profileFromState(wiz);
 }
 
-/* ---------- #/start : create a business ---------- */
-let created = null;
+/* ---------- #/start : create a business (3 phases, 5 steps) ---------- */
+let created = null, wizStep = 0;
+const WSTEPS = [{id:"basics", ph:0},{id:"look", ph:0},{id:"page", ph:1},{id:"form", ph:1},{id:"review", ph:2}];
+function syncOtherLang(){
+  const ML = wiz.main || lang, O = ML === "es" ? "en" : "es";
+  for (const b of ["tag","ht","hs","svc","what","opt","dph"]) if (wiz._ed && wiz._ed[b]) wiz[b+"_"+O] = wiz[b+"_"+ML];
+  wiz.default_lang = ML;
+}
+function stepError(id){
+  readWiz();
+  if (id === "basics") { if (wiz.name.trim().length < 2) return t("needName"); if (digits(wiz.wa_input).length < 7) return t("needWa"); }
+  if (id === "review") { wiz.slug = (wiz.slug || slugify(wiz.name)).toLowerCase(); if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(wiz.slug)) return t("needSlug"); }
+  return "";
+}
 function viewStart(){
   if (created) return viewCreated();
-  if (!wiz) wiz = newWizState();
+  if (!wiz) { wiz = newWizState(); wizStep = 0; }
+  const st = WSTEPS[wizStep], last = wizStep === WSTEPS.length-1, ph = st.ph;
+  if (st.id === "review" && !wiz.slug) wiz.slug = slugify(wiz.name);
   $("#app").innerHTML = `<div class="wrap" style="padding-top:18px">
-    <h2 style="margin:0 0 6px">${t("start")}</h2><p style="margin:0 0 16px;color:var(--muted)">${t("startSub")}</p>
-    <form id="wizForm" onsubmit="return false" class="jf">${profileForm("create")}</form>
+    <div class="phases">${[0,1,2].map(i=>`<div class="phase ${i<ph?"done":i===ph?"cur":""}"><span>${i<ph?"✓":i+1}</span><b>${t("ph"+(i+1))}</b></div>`).join("")}</div>
+    <div class="pbar"><i style="width:${Math.round((wizStep+1)/WSTEPS.length*100)}%"></i></div>
+    <div class="stepmeta">${t("phaseOf").replace("{a}",ph+1)} · ${t("stepOf").replace("{a}",wizStep+1).replace("{b}",WSTEPS.length)}</div>
+    <h2 style="margin:4px 0 4px">${t("st_"+st.id)}</h2><p style="margin:0 0 14px;color:var(--muted)">${t("stSub_"+st.id)}</p>
+    <form id="wizForm" onsubmit="return false" class="jf fs">${profileForm("create", st.id)}</form>
     <div class="err" id="wErr" style="margin-top:8px"></div>
-    <div class="actions"><button class="btn org" id="wGo" style="flex:1">${t("create")}</button></div></div>`;
+    <div class="actions">${wizStep>0?`<button class="btn ghost" id="wBack">${t("back")}</button>`:""}
+      <button class="btn ${last?"org":"pri"}" id="wNext" style="flex:1">${last?t("create"):t("next")}</button></div></div>`;
   bindProfileForm("create");
-  $("#wGo").onclick = async () => {
-    const err = m => { $("#wErr").textContent = m; };
-    readWiz(); err("");
-    if (wiz.name.trim().length < 2) return err(t("needName"));
-    let d = digits(wiz.wa_input); if (d.length < 7) return err(t("needWa"));
-    wiz.slug = (wiz.slug||slugify(wiz.name)).toLowerCase();
-    if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(wiz.slug)) return err(t("needSlug"));
-    const btn = $("#wGo"); btn.disabled = true; btn.textContent = t("creating");
+  if (wizStep === 0 && !wiz.name) { const n = $("[data-f=name]"); if (n) n.focus(); }
+  const err = m => { $("#wErr").textContent = m; };
+  if ($("#wBack")) $("#wBack").onclick = () => { readWiz(); wizStep--; viewStart(); window.scrollTo(0,0); };
+  $("#wNext").onclick = async () => {
+    err(""); const e0 = stepError(st.id); if (e0) return err(e0);
+    if (!last) { wizStep++; viewStart(); window.scrollTo(0,0); return; }
+    const btn = $("#wNext"); btn.disabled = true; btn.textContent = t("creating");
     try {
+      syncOtherLang();
       const profile = await finalizeProfile();
       const r = await rpc("bz_create_business",{p:{slug:wiz.slug, name:wiz.name.trim(), profile}});
-      created = {slug:r.slug, code:r.code}; wiz = null; viewCreated();
+      created = {slug:r.slug, code:r.code}; wiz = null; wizStep = 0; viewCreated();
     } catch(e){
       btn.disabled = false; btn.textContent = t("create");
       err(/slug taken/.test(e.message) ? t("slugTaken") : /bad slug/.test(e.message) ? t("needSlug") : /whatsapp/i.test(e.message) ? t("needWa") : t("saveErr"));

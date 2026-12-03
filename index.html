@@ -42,6 +42,14 @@ header.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
 .logoplate img{display:block;max-height:64px;max-width:280px;object-fit:contain}
 .wordmark{font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(28px,6vw,42px);font-weight:700;margin:0 0 18px;line-height:1.1}
 body.plat .brand,body.plat #adminLink{visibility:hidden}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.phase{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
+.phase span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#E6EAF2;font-weight:700;font-size:13px;flex:none}
+.phase.cur{color:var(--ink)}.phase.cur span{background:var(--orange);color:#fff}.phase.done span{background:var(--green);color:#fff}
+.pbar{height:5px;background:#E6EAF2;border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .25s}
+.stepmeta{font-size:12px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+details.adv{margin-top:14px}details.adv summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:14px}details.adv textarea{margin-top:8px;width:100%}
+.review dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0 0;font-size:14px}.review dt{color:var(--muted);font-weight:600}.review dd{margin:0}
 .hint{font-size:12px;color:var(--muted);margin-top:4px;font-weight:400}
 .biling{margin-top:10px}.biling .bl{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:2px}
 .biling .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.biling small{font-weight:600;opacity:.7}
